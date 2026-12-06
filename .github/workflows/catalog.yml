@@ -1,0 +1,72 @@
+name: Refresh app catalog
+on:
+  schedule:
+    - cron: '23 19 * * *' # 04:23 Asia/Seoul
+  workflow_dispatch:
+
+concurrency:
+  group: apps-catalog
+  cancel-in-progress: false
+permissions:
+  contents: read
+
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs:
+      count: ${{ steps.find.outputs.count }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Discover new first-party hostnames
+        id: find
+        env:
+          CF_DNS_READ_TOKEN: ${{ secrets.CF_DNS_READ_TOKEN }}
+          GH_READ_TOKEN: ${{ github.token }}
+        run: python3 scripts/discover.py
+      - name: Capture and review candidates
+        if: steps.find.outputs.count != '0'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/catalog-venv"
+          "$RUNNER_TEMP/catalog-venv/bin/pip" -q install playwright==1.56.0 Pillow==12.0.0
+          bash scripts/start-model.sh
+          "$RUNNER_TEMP/catalog-venv/bin/python" scripts/review.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.find.outputs.count != '0'
+        with:
+          name: catalog-review
+          path: ${{ runner.temp }}/catalog-review/
+          retention-days: 1
+          if-no-files-found: error
+      - name: No new projects
+        if: steps.find.outputs.count == '0'
+        run: echo 'No new or due hostnames. Model not started.' >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    needs: review
+    if: needs.review.outputs.count != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: catalog-review
+          path: ${{ runner.temp }}/catalog-review
+      - name: Validate and publish additions
+        run: |
+          python3 -m venv "$RUNNER_TEMP/catalog-venv"
+          "$RUNNER_TEMP/catalog-venv/bin/pip" -q install Pillow==12.0.0
+          "$RUNNER_TEMP/catalog-venv/bin/python" scripts/apply_reviews.py
+          python3 scripts/build.py
+          git add -- apps.json reviewed.json site/assets/projects/
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m '공개 앱 목록 정기 검토'
+          git push origin HEAD:main
