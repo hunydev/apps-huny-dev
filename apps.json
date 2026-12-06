@@ -16,6 +16,21 @@
       "origin": "35% 35%"
     },
     {
+      "url": "https://keyboard.huny.dev/",
+      "title": "KeyBoard.js: 한/영·중/일 지원 DOM 가상 키보드 라이브러리",
+      "description": "KeyBoard.js는 지정한 컨테이너에 한국어 표준(한/영 병기) 및 영어·일본어·중국어 가상 키보드를 렌더링하고, 키 색상 마킹·누름 고정·타이핑 시뮬레이션·키코드 이벤트를 스크립트로 제어합니다.",
+      "category": "키보드 라이브러리",
+      "thumbnail": "/assets/projects/keyboard.huny.dev.webp",
+      "en": {
+        "title": "KeyBoard.js: 한/영·중/일 지원 DOM 가상 키보드 라이브러리",
+        "description": "KeyBoard.js is a DOM-based virtual keyboard library that renders virtual keyboards for Korean (Han/Eng), English, Japanese, and Chinese languages. It allows for keyboard color marking, press fixation, typing simulation, and keyboard code event control through scripts.",
+        "category": "Keyboard Library"
+      },
+      "tint": "#c6d4cc",
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    {
       "url": "https://aimg.huny.dev/",
       "title": "AIMG",
       "category": "사진 스타일 변환",
