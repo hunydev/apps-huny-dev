@@ -10,7 +10,8 @@ from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-HOST = re.compile(r"(?!-)[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.huny\.dev")
+LABEL = r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
+HOST = re.compile(rf"(?=.{{1,253}}$)(?:{LABEL}\.)+huny\.dev")
 OMIT = {"apps.huny.dev", "www.huny.dev", "seminar.huny.dev"}
 ZONE = "1a894b79880a3d97e77898f66ebe24cf"
 
