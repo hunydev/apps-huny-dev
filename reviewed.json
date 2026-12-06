@@ -100,5 +100,10 @@
     "fe666a2f497204fc9863670ec5b81eb0fea019ce0bad4ccb8a7e8f8951f3ed88",
     "fe9ea2a8c15ae6e18b2ae404adb2482f7e6df58f2414d9263322208c99feedd3"
   ],
-  "retryAfter": {}
+  "retryAfter": {},
+  "inventory": {
+    "date": "2026-12-06",
+    "source": "public",
+    "hostCount": 66
+  }
 }
