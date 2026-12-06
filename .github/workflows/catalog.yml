@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     outputs:
-      count: ${{ steps.find.outputs.count }}
+      publish: ${{ steps.find.outputs.publish }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -35,7 +35,7 @@ jobs:
           bash scripts/start-model.sh
           "$RUNNER_TEMP/catalog-venv/bin/python" scripts/review.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: steps.find.outputs.count != '0'
+        if: steps.find.outputs.publish == 'yes'
         with:
           name: catalog-review
           path: ${{ runner.temp }}/catalog-review/
@@ -47,7 +47,7 @@ jobs:
 
   publish:
     needs: review
-    if: needs.review.outputs.count != '0'
+    if: needs.review.outputs.publish == 'yes'
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     permissions:

@@ -82,15 +82,30 @@ def candidates():
     excluded = set(state["previouslyReviewed"])
     retry = state["retryAfter"]
     today = date.today().isoformat()
-    hosts = [h for h in inventory() if HOST.fullmatch(h) and h not in listed | OMIT
+    discovered = {h for h in inventory() if HOST.fullmatch(h)}
+    hosts = [h for h in discovered if h not in listed | OMIT
              and fingerprint(h) not in excluded and retry.get(fingerprint(h), "") <= today]
-    return sorted(hosts, key=lambda h: (retry.get(fingerprint(h), ""), h))[:4]
+    batch = sorted(hosts, key=lambda h: (retry.get(fingerprint(h), ""), h))[:4]
+    source = "cloudflare" if os.environ.get("CF_DNS_READ_TOKEN") else "public"
+    previous = state.get("inventory", {})
+    audit = None
+    if previous.get("date","")[:7] != today[:7] or previous.get("source") != source:
+        audit = {"date":today,"source":source,"hostCount":len(discovered)}
+    return batch, audit
 
 
 if __name__ == "__main__":
-    result = candidates()
-    target = Path(os.environ["RUNNER_TEMP"]) / "catalog-candidates.json"
+    result, audit = candidates()
+    tmp = Path(os.environ["RUNNER_TEMP"])
+    target = tmp / "catalog-candidates.json"
     target.write_text(json.dumps(result), encoding="utf-8")
+    if audit:
+        out = tmp / "catalog-review"
+        out.mkdir(exist_ok=True)
+        (out/"inventory.json").write_text(json.dumps(audit),encoding="utf-8")
+        if not result:
+            (out/"reviews.json").write_text("[]",encoding="utf-8")
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         print(f"count={len(result)}", file=output)
+        print("publish="+("yes" if result or audit else "no"), file=output)
     print(f"{len(result)} new or due for review.")

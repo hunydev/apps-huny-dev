@@ -29,6 +29,13 @@ def apply():
         raise ValueError("Invalid review batch")
     catalog = json.loads((ROOT/"apps.json").read_text("utf-8"))
     state = json.loads((ROOT/"reviewed.json").read_text("utf-8"))
+    if (inbox/"inventory.json").is_file():
+        audit = json.loads((inbox/"inventory.json").read_text("utf-8"))
+        if (set(audit) != {"date","source","hostCount"} or audit["source"] not in ("public","cloudflare")
+                or type(audit["hostCount"]) is not int or not 0<audit["hostCount"]<100000
+                or abs((date.fromisoformat(audit["date"])-date.today()).days)>1):
+            raise ValueError("Invalid inventory checkpoint")
+        state["inventory"] = audit
     hosts = {urlsplit(a["url"]).hostname for a in catalog["apps"]}
     accepted = []
     for row in results:
