@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171714">
+<title>후니데브 | 음성 합성·오디오·개발 도구 포트폴리오</title>
+<meta name="description" content="후니데브가 직접 만든 앱과 개발 도구를 모았습니다. 오디오 분석기 WaveSpec, 음성 합성 전처리기 TTS Text Frontend, Windows 클립보드 도구 AutoPad의 화면과 기능을 살펴보세요.">
+<link rel="canonical" href="https://apps.huny.dev/">
+<link rel="alternate" hreflang="ko" href="https://apps.huny.dev/">
+<link rel="alternate" hreflang="en" href="https://apps.huny.dev/en/">
+<link rel="alternate" hreflang="x-default" href="https://apps.huny.dev/">
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 64x64" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="후니데브">
+<meta property="og:title" content="후니데브 | 음성 합성·오디오·개발 도구 포트폴리오">
+<meta property="og:description" content="후니데브가 직접 만든 앱과 개발 도구를 모았습니다. 오디오 분석기 WaveSpec, 음성 합성 전처리기 TTS Text Frontend, Windows 클립보드 도구 AutoPad의 화면과 기능을 살펴보세요.">
+<meta property="og:url" content="https://apps.huny.dev/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://apps.huny.dev/#website",
+  "url": "https://apps.huny.dev/",
+  "name": "후니데브",
+  "alternateName": "HunyDev",
+  "inLanguage": ["ko", "en"],
+  "image": "https://apps.huny.dev/assets/logo.png"
+}
+</script>
+<link rel="stylesheet" href="assets/film.css">
+<noscript><style>.controls .motion-button,.tally,.usage-hints{display:none}</style></noscript>
+</head>
+<body>
+<header class="mast">
+  <div class="identity"><h1><img class="brand-logo" src="assets/logo.png" alt="">후니데브</h1></div>
+  <div class="controls" data-nosnippet><span class="tally"><strong id="total"></strong>개 프로젝트</span>
+    <a class="language" href="en/" hreflang="en" lang="en" aria-label="English">EN</a>
+    <button class="motion-button" type="button" id="motion" aria-label="자동 재생" aria-pressed="true"><i class="motion-glyph" aria-hidden="true"></i><span>일시정지</span></button></div>
+</header>
+<main id="wall" aria-label="후니데브 프로젝트">
+  <section class="project-index">
+    <h2>대표 프로젝트</h2>
+    <ul>
+      <li><a href="https://wavespec.huny.dev/">WaveSpec</a>으로 브라우저에서 음성의 파형과 라우드니스를 분석합니다.</li>
+      <li><a href="https://ttf.huny.dev/">TTS Text Frontend</a>는 숫자와 기호를 음성 합성기가 읽을 말로 풀어 씁니다.</li>
+      <li><a href="https://autopad.huny.dev/">AutoPad</a>로 Windows에서 방금 복사한 문장이나 이미지를 바로 편집합니다.</li>
+    </ul>
+  </section>
+</main>
+<footer class="imprint">
+  <p>후니데브가 직접 만든 앱과 개발 도구를 모았습니다.</p>
+  <span class="usage-hints" data-nosnippet><span class="mouse-hint">휠 ↓ 정방향 · 휠 ↑ 역방향 · 클릭해서 자세히 보기</span><span class="touch-hint">밀어서 탐색 · 탭해서 자세히 보기</span></span>
+</footer>
+<dialog id="details" aria-labelledby="detail-title" aria-describedby="detail-text">
+  <div class="detail-layout" data-nosnippet>
+    <div class="detail-tools">
+      <span class="sheet-kind" id="detail-category"></span>
+      <button type="button" class="close" autofocus>
+        <svg class="detail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        닫기
+      </button>
+    </div>
+    <div class="detail-heading">
+      <h2 id="detail-title" aria-live="polite" aria-atomic="true"></h2>
+      <span class="sheet-domain"></span>
+    </div>
+    <figure class="detail-visual">
+      <div class="film-mount"><img class="shot" id="detail-image" width="1440" height="900" decoding="async" alt=""></div>
+      <figcaption class="viewer-controls">
+        <span class="sheet-count"><b id="detail-number"></b><span>/</span><output id="detail-total" aria-live="off"></output></span>
+        <nav class="sheet-nav" aria-label="프로젝트 탐색">
+          <button type="button" class="previous" aria-label="이전 프로젝트" aria-keyshortcuts="ArrowLeft" title="이전 프로젝트">
+            <svg class="detail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
+          </button>
+          <button type="button" class="next" aria-label="다음 프로젝트" aria-keyshortcuts="ArrowRight" title="다음 프로젝트">
+            <svg class="detail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </button>
+        </nav>
+      </figcaption>
+    </figure>
+    <p class="sheet-summary" id="detail-text"></p>
+    <div class="sheet-action">
+      <a class="visit" href="#" target="_blank" rel="noopener noreferrer">
+        사이트 열기<svg class="detail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+      </a>
+    </div>
+  </div>
+</dialog>
+<template id="frame-template"><div class="frame"><button class="plate" type="button" aria-haspopup="dialog"><span class="titlebar"><span class="title"></span><span class="category"></span></span><span class="window"><img alt="" draggable="false"></span></button><div class="print" aria-hidden="true"><span></span><i></i></div></div></template>
+<script>
+const works=__CATALOG__;
+const copy={
+  "play": "재생",
+  "pause": "일시정지",
+  "details": "자세히 보기",
+  "strip": "필름",
+  "screenshot": "실제 화면",
+  "fileSwitch": "en/index.html"
+};
+</script>
+<script src="assets/film.js"></script>
+</body>
+</html>

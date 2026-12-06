@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171714">
+<title>HunyDev | Speech Synthesis, Audio and Developer Tools</title>
+<meta name="description" content="Explore software built by HunyDev, including WaveSpec for audio analysis, TTS Text Frontend for speech synthesis, and AutoPad for editing your Windows clipboard.">
+<link rel="canonical" href="https://apps.huny.dev/en/">
+<link rel="alternate" hreflang="ko" href="https://apps.huny.dev/">
+<link rel="alternate" hreflang="en" href="https://apps.huny.dev/en/">
+<link rel="alternate" hreflang="x-default" href="https://apps.huny.dev/">
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 64x64" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="96x96" href="../assets/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="HunyDev">
+<meta property="og:title" content="HunyDev | Speech Synthesis, Audio and Developer Tools">
+<meta property="og:description" content="Explore software built by HunyDev, including WaveSpec for audio analysis, TTS Text Frontend for speech synthesis, and AutoPad for editing your Windows clipboard.">
+<meta property="og:url" content="https://apps.huny.dev/en/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "url": "https://apps.huny.dev/en/",
+  "name": "HunyDev | Speech Synthesis, Audio and Developer Tools",
+  "inLanguage": "en",
+  "isPartOf": {"@id": "https://apps.huny.dev/#website"}
+}
+</script>
+<link rel="stylesheet" href="../assets/film.css">
+<noscript><style>.controls .motion-button,.tally,.usage-hints{display:none}</style></noscript>
+</head>
+<body>
+<header class="mast">
+  <div class="identity"><h1><img class="brand-logo" src="../assets/logo.png" alt="">HunyDev</h1></div>
+  <div class="controls" data-nosnippet><span class="tally"><strong id="total"></strong> projects</span>
+    <a class="language" href="../" hreflang="ko" lang="ko" aria-label="한국어">한국어</a>
+    <button class="motion-button" type="button" id="motion" aria-label="Autoplay" aria-pressed="true"><i class="motion-glyph" aria-hidden="true"></i><span>Pause</span></button></div>
+</header>
+<main id="wall" aria-label="HunyDev projects">
+  <section class="project-index">
+    <h2>Selected projects</h2>
+    <ul>
+      <li>Inspect waveforms and measure loudness in your browser with <a href="https://wavespec.huny.dev/">WaveSpec</a>.</li>
+      <li>Turn numbers and symbols into spoken text with <a href="https://ttf.huny.dev/">TTS Text Frontend</a>.</li>
+      <li>Edit text or images as soon as you copy them on Windows with <a href="https://autopad.huny.dev/">AutoPad</a>.</li>
+    </ul>
+  </section>
+</main>
+<footer class="imprint">
+  <p>Apps and developer tools built by HunyDev.</p>
+  <span class="usage-hints" data-nosnippet><span class="mouse-hint">Scroll down to advance · Up to reverse · Click for details</span><span class="touch-hint">Swipe to browse · Tap for details</span></span>
+</footer>
+<dialog id="details" aria-labelledby="detail-title" aria-describedby="detail-text">
+  <div class="detail-layout" data-nosnippet>
+    <div class="detail-tools">
+      <span class="sheet-kind" id="detail-category"></span>
+      <button type="button" class="close" autofocus>
+        <svg class="detail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        Close
+      </button>
+    </div>
+    <div class="detail-heading">
+      <h2 id="detail-title" aria-live="polite" aria-atomic="true"></h2>
+      <span class="sheet-domain"></span>
+    </div>
+    <figure class="detail-visual">
+      <div class="film-mount"><img class="shot" id="detail-image" width="1440" height="900" decoding="async" alt=""></div>
+      <figcaption class="viewer-controls">
+        <span class="sheet-count"><b id="detail-number"></b><span>/</span><output id="detail-total" aria-live="off"></output></span>
+        <nav class="sheet-nav" aria-label="Browse projects">
+          <button type="button" class="previous" aria-label="Previous project" aria-keyshortcuts="ArrowLeft" title="Previous project">
+            <svg class="detail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
+          </button>
+          <button type="button" class="next" aria-label="Next project" aria-keyshortcuts="ArrowRight" title="Next project">
+            <svg class="detail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          </button>
+        </nav>
+      </figcaption>
+    </figure>
+    <p class="sheet-summary" id="detail-text"></p>
+    <div class="sheet-action">
+      <a class="visit" href="#" target="_blank" rel="noopener noreferrer">
+        Visit site<svg class="detail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+      </a>
+    </div>
+  </div>
+</dialog>
+<template id="frame-template"><div class="frame"><button class="plate" type="button" aria-haspopup="dialog"><span class="titlebar"><span class="title"></span><span class="category"></span></span><span class="window"><img alt="" draggable="false"></span></button><div class="print" aria-hidden="true"><span></span><i></i></div></div></template>
+<script>
+const works=__CATALOG__;
+const copy={
+  "play": "Play",
+  "pause": "Pause",
+  "details": "View details",
+  "strip": "Film strip",
+  "screenshot": "screenshot",
+  "fileSwitch": "../index.html"
+};
+</script>
+<script src="../assets/film.js"></script>
+</body>
+</html>

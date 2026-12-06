@@ -1,47 +1,469 @@
 {
   "apps": [
     {
-      "title": "Sites",
-      "url": "https://sites.huny.dev",
-      "description": "DNS에 등록된 도메인 목록, A, CNAME, WORKER만 출력",
-      "category": "도구",
-      "thumbnail": "/thumbs/sites.png"
+      "url": "https://huny.dev/?open=welcome",
+      "title": "huny.dev",
+      "category": "포트폴리오",
+      "description": "코드 에디터처럼 구성한 후니데브의 홈페이지입니다. Welcome 탭에서 작업과 앱, 문서, 개발 노트를 찾아볼 수 있습니다.",
+      "thumbnail": "/assets/projects/huny.dev.webp",
+      "en": {
+        "title": "huny.dev",
+        "category": "Portfolio",
+        "description": "An editor-inspired home for HunyDev. The Welcome tab leads to projects, apps, documentation, and development notes."
+      },
+      "tint": "#ff8258",
+      "zoom": 1.03,
+      "origin": "35% 35%"
     },
     {
-      "title": "Prompt Keeper",
-      "url": "https://prompts.huny.dev",
-      "description": "재사용 가능한 AI 프롬프트 관리",
-      "category": "도구",
-      "thumbnail": "https://capture.huny.dev/screenshot?url=prompts.huny.dev"
+      "url": "https://aimg.huny.dev/",
+      "title": "AIMG",
+      "category": "사진 스타일 변환",
+      "description": "원본 사진과 변환 예시를 비교한 뒤 마음에 드는 스타일을 내 사진에 적용합니다. 스타일별 프롬프트를 복사하거나 직접 편집할 수 있습니다.",
+      "thumbnail": "/assets/projects/aimg.huny.dev.webp",
+      "en": {
+        "title": "AIMG",
+        "category": "Photo styling",
+        "description": "Compare original photos with styled examples, then apply a style to your own photo. You can copy or edit the prompt for each style."
+      },
+      "tint": "#bac4ff",
+      "zoom": 1,
+      "origin": "50% 50%"
     },
     {
-      "title": "Studio",
-      "url": "https://studio.huny.dev",
-      "description": "내가 만든 웹앱들을 모아보는 스튜디오",
-      "category": "포털"
+      "url": "https://note.huny.dev/",
+      "title": "Huny Note",
+      "category": "회의록·음성 노트",
+      "description": "회의나 아이디어를 녹음하면 AI가 화자별 회의록이나 음성 노트로 정리합니다. 전사문과 노트는 녹음한 브라우저에 저장됩니다.",
+      "thumbnail": "/assets/projects/note.huny.dev.webp",
+      "en": {
+        "title": "Huny Note",
+        "category": "Meeting and voice notes",
+        "description": "Record meetings or ideas and let AI turn them into speaker-attributed minutes or personal notes. Transcripts and notes are saved in your browser."
+      },
+      "tint": "#d6efa4",
+      "zoom": 1,
+      "origin": "50% 50%"
     },
     {
-      "title": "TTS Lab",
-      "url": "https://tts.huny.dev",
-      "description": "텍스트-음성 합성 관련 실험실",
-      "category": "AI / 오디오"
+      "url": "https://riano.app/",
+      "title": "Riano",
+      "category": "인터랙티브 학습",
+      "description": "수학과 과학 개념을 시각화한 학습 사이트입니다. 변수를 바꿔 가며 그래프와 시뮬레이션이 어떻게 달라지는지 살펴볼 수 있습니다.",
+      "thumbnail": "/assets/projects/riano.app.webp",
+      "en": {
+        "title": "Riano",
+        "category": "Interactive learning",
+        "description": "Explore math and science through interactive visualizations. Change a variable to see how a graph or simulation responds."
+      },
+      "tint": "#f79b73",
+      "zoom": 1,
+      "origin": "50% 50%"
     },
     {
-      "title": "VC Demo",
-      "url": "https://vc.huny.dev",
-      "description": "Voice Conversion 데모",
-      "category": "AI / 오디오"
+      "url": "https://help.huny.dev/",
+      "title": "원격 지원",
+      "category": "화면 공유",
+      "description": "도움받는 사람이 화면을 공유하고 세션 코드를 알려주면, 지원 담당자가 같은 화면을 보며 안내할 수 있습니다.",
+      "thumbnail": "/assets/projects/help.huny.dev.webp",
+      "en": {
+        "title": "Remote Support",
+        "category": "Screen sharing",
+        "description": "Share your screen and give the session code to the person helping you. They can join the session and guide you as they view your screen."
+      },
+      "tint": "#b0c9e0",
+      "zoom": 1,
+      "origin": "50% 50%"
     },
     {
-      "title": "Docs",
-      "url": "https://docs.huny.dev",
-      "description": "문서/메모 더미",
-      "category": "문서"
+      "url": "https://qa.huny.dev/",
+      "title": "qa-hub",
+      "category": "소프트웨어 테스트",
+      "description": "테스터가 채팅으로 문제를 설명하면 AI가 필요한 내용을 되묻고 재현 절차를 담은 버그 티켓을 작성합니다. 수정 후에는 제보한 테스터에게 다시 확인을 요청합니다.",
+      "thumbnail": "/assets/projects/qa.huny.dev.webp",
+      "en": {
+        "title": "qa-hub",
+        "category": "Software testing",
+        "description": "Testers report problems in chat. An AI agent asks follow-up questions, files a bug ticket with steps to reproduce the issue, and asks the original tester to check the fix."
+      },
+      "tint": "#e1bea7",
+      "zoom": 1,
+      "origin": "50% 50%"
     },
     {
-      "title": "Playground",
-      "url": "https://lab.huny.dev",
-      "description": "각종 실험"
+      "url": "https://blog.huny.dev/",
+      "title": "Huny’s Dev Blog",
+      "category": "개발 블로그",
+      "description": "후니데브가 AI와 소프트웨어 개발을 주제로 쓴 글을 모았습니다. 써 본 도구와 기술을 코드 예제와 함께 소개합니다.",
+      "thumbnail": "/assets/projects/blog.huny.dev.webp",
+      "en": {
+        "title": "Huny’s Dev Blog",
+        "category": "Developer blog",
+        "description": "HunyDev writes about AI and software development, sharing code examples and notes from working with new tools."
+      },
+      "tint": "#e1d3aa",
+      "zoom": 1.1,
+      "origin": "50% 52%"
+    },
+    {
+      "url": "https://app.huny.dev/",
+      "title": "Huny Companion",
+      "category": "앱 콘셉트",
+      "description": "개발할 때 곁에 두는 작은 단짝 Huny의 웹 프리뷰입니다. 가상 앱에서 집중 타이머를 켜고, 코드 스니펫과 터미널 메모를 살펴볼 수 있습니다.",
+      "thumbnail": "/assets/projects/app.huny.dev.webp",
+      "en": {
+        "title": "Huny Companion",
+        "category": "App concept",
+        "description": "Meet Huny, a companion for your coding sessions. Try the focus timer and browse code snippets and terminal notes in the interactive app preview."
+      },
+      "tint": "#f1c1a2",
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    {
+      "url": "https://wavespec.huny.dev/",
+      "title": "WaveSpec",
+      "category": "오디오 분석",
+      "description": "오디오나 영상 파일을 브라우저에서 열어 코덱과 라우드니스를 확인합니다. 음성의 피치와 포먼트, 음악의 템포도 파일 업로드 없이 분석합니다.",
+      "thumbnail": "/assets/projects/wavespec.huny.dev.webp",
+      "en": {
+        "title": "WaveSpec",
+        "category": "Audio analysis",
+        "description": "Inspect codecs and loudness in audio or video files. Measure vocal pitch and formants or find a track’s tempo locally in your browser."
+      },
+      "tint": "#bfb2f6",
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    {
+      "url": "https://call.huny.dev/",
+      "title": "후니콜",
+      "category": "AI 커뮤니케이션",
+      "description": "AI 에이전트가 전화로 질문하고 문자나 알림으로 소식을 전합니다. 어떤 채널로 연락받을지 상황에 맞게 고를 수 있습니다.",
+      "thumbnail": "/assets/projects/call.huny.dev.webp",
+      "en": {
+        "title": "HunyCall",
+        "category": "AI communication",
+        "description": "Give an AI agent a way to call with a question, send a text, or deliver a notification. Choose a channel to suit the message."
+      },
+      "tint": "#febc92",
+      "zoom": 1.13,
+      "origin": "57% 50%"
+    },
+    {
+      "url": "https://smtp.huny.dev/",
+      "title": "Postdrop",
+      "category": "메일 진단",
+      "description": "메일이 전송되지 않을 때 SMTP 서버와 주고받은 응답을 한 줄씩 살펴봅니다. 연결, TLS, 인증 중 어느 단계에서 문제가 생겼는지 확인할 수 있습니다.",
+      "thumbnail": "/assets/projects/smtp.huny.dev.webp",
+      "en": {
+        "title": "Postdrop",
+        "category": "Email diagnostics",
+        "description": "Read SMTP responses line by line to see where mail delivery breaks down, from the initial connection through TLS and authentication."
+      },
+      "tint": "#c5db77",
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    {
+      "url": "https://rc.huny.dev/",
+      "title": "rc",
+      "category": "개발 도구",
+      "description": "터미널에서 실행한 명령을 브라우저로 이어 씁니다. 탭을 닫았다가 돌아와도 세션이 유지됩니다.",
+      "thumbnail": "/assets/projects/rc.huny.dev.webp",
+      "en": {
+        "title": "rc",
+        "category": "Developer tool",
+        "description": "Run a terminal command and follow it in a browser. Close the tab and come back later to the same running session."
+      },
+      "tint": "#a5cec9",
+      "zoom": 1.48,
+      "origin": "50% 46%"
+    },
+    {
+      "url": "https://board.huny.dev/",
+      "title": "Board",
+      "category": "온라인 화이트보드",
+      "description": "발표 파일과 슬라이드 링크를 보드에 올리고, 손으로 그린 아이디어를 곁에 놓을 수 있습니다.",
+      "thumbnail": "/assets/projects/board.huny.dev.webp",
+      "en": {
+        "title": "Board",
+        "category": "Online whiteboard",
+        "description": "Arrange presentation files, links to slide decks, and hand-drawn ideas together on a board."
+      },
+      "tint": "#dfd7a4",
+      "zoom": 1.13,
+      "origin": "52% 48%"
+    },
+    {
+      "url": "https://ntfy.huny.dev/",
+      "title": "Webhook for ntfy",
+      "category": "알림 플러그인",
+      "description": "후니데브가 만든 플러그인으로 AI에서 ntfy 알림을 보내거나 예약하고, 최근에 받은 메시지를 확인할 수 있습니다.",
+      "thumbnail": "/assets/projects/ntfy.huny.dev.webp",
+      "en": {
+        "title": "Webhook for ntfy",
+        "category": "Notification plugin",
+        "description": "HunyDev’s plugin lets an AI assistant send and schedule ntfy notifications and retrieve recent messages."
+      },
+      "tint": "#d0d5b6",
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    {
+      "url": "https://g729.huny.dev/",
+      "title": "g729",
+      "category": "음성 코덱",
+      "description": "Go로 만든 G.729A 음성 코덱입니다. RTP 통화에 쓰이는 오디오 형식과 코덱의 검증 결과를 함께 소개합니다.",
+      "thumbnail": "/assets/projects/g729.huny.dev.webp",
+      "en": {
+        "title": "g729",
+        "category": "Speech codec",
+        "description": "A G.729A speech codec written in Go. Explore its RTP audio format and the results of its codec verification tests."
+      },
+      "tint": "#adc9ac",
+      "zoom": 1.08,
+      "origin": "51% 40%"
+    },
+    {
+      "url": "https://youself.app/",
+      "title": "Self",
+      "category": "개인 지식 보관함",
+      "description": "다시 읽고 싶은 링크, 메모, 파일을 먼저 저장해 두고 나중에 스페이스와 태그로 정리하거나 검색해 꺼내 봅니다.",
+      "thumbnail": "/assets/projects/youself.app.webp",
+      "en": {
+        "title": "Self",
+        "category": "Personal knowledge",
+        "description": "Save a link, note, or file while it is fresh. Come back later to find it with search, or organize it with spaces and tags."
+      },
+      "tint": "#c5bae9",
+      "zoom": 1.48,
+      "origin": "49% 36%"
+    },
+    {
+      "url": "https://insights.huny.dev/",
+      "title": "Insights Dashboard",
+      "category": "웹 성능",
+      "description": "웹페이지 주소와 모바일 또는 데스크톱 환경을 선택하면 Google PageSpeed Insights의 성능 지표와 페이지 캡처를 함께 볼 수 있습니다.",
+      "thumbnail": "/assets/projects/insights.huny.dev.webp",
+      "en": {
+        "title": "Insights Dashboard",
+        "category": "Web performance",
+        "description": "Choose a URL and a mobile or desktop profile to view Google PageSpeed Insights metrics alongside a screenshot of the page."
+      },
+      "tint": "#b0d5dd",
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    {
+      "url": "https://pcm.huny.dev/",
+      "title": "RAW PCM 탐색기",
+      "category": "오디오 분석",
+      "description": "헤더가 없는 PCM 데이터를 여러 비트 깊이와 채널 수로 해석합니다. 후보별 파형을 비교한 뒤 소리를 들어 볼 수 있습니다.",
+      "thumbnail": "/assets/projects/pcm.huny.dev.webp",
+      "en": {
+        "title": "RAW PCM Explorer",
+        "category": "Audio analysis",
+        "description": "Interpret raw PCM audio at different bit depths and channel counts. Compare the candidate waveforms and listen to the result."
+      },
+      "tint": "#a2bfbb",
+      "zoom": 1.15,
+      "origin": "52% 55%"
+    },
+    {
+      "url": "https://clock.huny.dev/",
+      "title": "Precision Chrono",
+      "category": "웹 시계",
+      "description": "아날로그 바늘 아래에 밀리초까지 표시합니다. 흐르는 시간을 두 가지 눈금으로 읽는 웹 시계입니다.",
+      "thumbnail": "/assets/projects/clock.huny.dev.webp",
+      "en": {
+        "title": "Precision Chrono",
+        "category": "Clock",
+        "description": "An analog face and a millisecond readout show the same moment on two different scales."
+      },
+      "tint": "#c1d0e6",
+      "zoom": 1.72,
+      "origin": "50% 48%"
+    },
+    {
+      "url": "https://unicode.huny.dev/",
+      "title": "Unicode Visualizer",
+      "category": "문자 인코딩",
+      "description": "문자 하나를 입력하면 코드 포인트와 UTF-8·16·32 표현이 나란히 펼쳐집니다. 글자가 바이트로 바뀌는 과정을 비교해 보세요.",
+      "thumbnail": "/assets/projects/unicode.huny.dev.webp",
+      "en": {
+        "title": "Unicode Visualizer",
+        "category": "Text encoding",
+        "description": "Enter a character to see its code point and compare its UTF-8, UTF-16, and UTF-32 representations byte by byte."
+      },
+      "tint": "#e9cf83",
+      "zoom": 1.22,
+      "origin": "47% 23%"
+    },
+    {
+      "url": "https://render.huny.dev/",
+      "title": "Render Capture",
+      "category": "웹 캡처",
+      "description": "웹페이지 주소를 입력해 화면을 캡처하거나, 링크를 공유할 때 쓰이는 미리보기 제목과 이미지 정보를 읽을 수 있습니다.",
+      "thumbnail": "/assets/projects/render.huny.dev.webp",
+      "en": {
+        "title": "Render Capture",
+        "category": "Web capture",
+        "description": "Enter a URL to capture a page or inspect the title and image used in its social link preview."
+      },
+      "tint": "#c8bde2",
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    {
+      "url": "https://tts.huny.dev/",
+      "title": "Web Speech API",
+      "category": "음성 합성",
+      "description": "문장을 입력하고 브라우저의 목소리, 음높이, 속도를 바꿔 들어봅니다. 이벤트 로그에서 음성 합성 과정을 따라갈 수 있습니다.",
+      "thumbnail": "/assets/projects/tts.huny.dev.webp",
+      "en": {
+        "title": "Web Speech API",
+        "category": "Speech synthesis",
+        "description": "Enter a sentence and hear it in different browser voices. Adjust pitch and speed, then follow speech synthesis events in the log."
+      },
+      "tint": "#c1ccec",
+      "zoom": 1.18,
+      "origin": "49% 36%"
+    },
+    {
+      "url": "https://ttf.huny.dev/",
+      "title": "TTS Text Frontend",
+      "category": "텍스트 정규화",
+      "description": "금액과 시간처럼 숫자와 기호가 섞인 문장을 음성 합성기가 읽을 형태로 바꿉니다. 기준 언어를 고르고 특정 문구를 어떻게 읽을지 지정할 수 있습니다.",
+      "thumbnail": "/assets/projects/ttf.huny.dev.webp",
+      "en": {
+        "title": "TTS Text Frontend",
+        "category": "Text normalization",
+        "description": "Turn amounts, times, and other expressions into text a speech synthesizer can read aloud. Select a language and adjust how individual phrases are read."
+      },
+      "tint": "#dfc6a9",
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    {
+      "url": "https://pulse.huny.dev/",
+      "title": "Pulse",
+      "category": "기술 기록",
+      "description": "후니데브가 개발 현장에서 만난 문제와 도구를 짧은 글로 기록합니다. 관심 있는 태그를 골라 글을 모아 볼 수 있습니다.",
+      "thumbnail": "/assets/projects/pulse.huny.dev.webp",
+      "en": {
+        "title": "Pulse",
+        "category": "Field notes",
+        "description": "Short notes on the tools and problems HunyDev encounters while building software. Browse by tag to follow a topic."
+      },
+      "tint": "#dedbd3",
+      "zoom": 1.45,
+      "origin": "53% 51%"
+    },
+    {
+      "url": "https://base64.huny.dev/",
+      "title": "BaseXX Converter",
+      "category": "인코딩 도구",
+      "description": "텍스트와 바이트를 Base16부터 Base85까지 여러 방식으로 인코딩하고 디코딩합니다. 입력값과 변환 결과를 나란히 비교할 수 있습니다.",
+      "thumbnail": "/assets/projects/base64.huny.dev.webp",
+      "en": {
+        "title": "BaseXX Converter",
+        "category": "Encoding tool",
+        "description": "Encode or decode text and bytes across formats from Base16 to Base85. Compare the source and the converted value side by side."
+      },
+      "tint": "#aec5d4",
+      "zoom": 1.16,
+      "origin": "50% 48%"
+    },
+    {
+      "url": "https://autopad.huny.dev/",
+      "title": "AutoPad",
+      "category": "Windows 앱",
+      "description": "방금 복사한 텍스트와 이미지, 파일을 작은 창에서 확인합니다. 텍스트를 바로 고치거나 이미지에 표시를 더할 수 있습니다.",
+      "thumbnail": "/assets/projects/autopad.huny.dev.webp",
+      "en": {
+        "title": "AutoPad",
+        "category": "Windows app",
+        "description": "Preview text, images, and files as you copy them. Edit copied text or mark up an image from the clipboard preview."
+      },
+      "tint": "#d9b9a9",
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    {
+      "url": "https://samplerate.huny.dev/",
+      "title": "Raw SampleRate Detector",
+      "category": "오디오 분석",
+      "description": "오디오 파일의 주파수 대역을 분석해 원래 샘플레이트를 추정합니다. 추정 결과를 파일에 기록된 샘플레이트와 비교할 수 있습니다.",
+      "thumbnail": "/assets/projects/samplerate.huny.dev.webp",
+      "en": {
+        "title": "Raw SampleRate Detector",
+        "category": "Audio analysis",
+        "description": "Estimate the original sample rate from an audio file’s frequency range and compare it with the sample rate recorded in the file."
+      },
+      "tint": "#b7c6e7",
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    {
+      "url": "https://rss.huny.dev/?view=development",
+      "title": "RSS 리더",
+      "category": "뉴스 리더",
+      "description": "국내외 뉴스와 기술 매체의 새 글을 시간순으로 모아 봅니다. 개발·오픈소스 탭에서는 릴리스 소식과 개발자 커뮤니티 글을 읽을 수 있습니다.",
+      "thumbnail": "/assets/projects/rss.huny.dev.webp",
+      "en": {
+        "title": "RSS Reader",
+        "category": "Feed reader",
+        "description": "Browse Korean and international news feeds in time order. The development and open-source view brings together release announcements and community posts."
+      },
+      "tint": "#c0d7c0",
+      "zoom": 1.32,
+      "origin": "39% 28%"
+    },
+    {
+      "url": "https://noise.huny.dev/",
+      "title": "White Noise Generator",
+      "category": "오디오 생성",
+      "description": "시작과 끝의 샘플 값이 0인 백색소음을 만듭니다. 길이와 레벨을 정해 파형을 확인하고 WAV나 RAW PCM으로 저장할 수 있습니다.",
+      "thumbnail": "/assets/projects/noise.huny.dev.webp",
+      "en": {
+        "title": "White Noise Generator",
+        "category": "Audio generator",
+        "description": "Generate white noise whose first and last samples are zero. Set the duration and level, inspect the waveform, and export WAV or raw PCM audio."
+      },
+      "tint": "#c6c6eb",
+      "zoom": 1.25,
+      "origin": "54% 36%"
+    },
+    {
+      "url": "https://jwt.huny.dev/",
+      "title": "JWT Encoder/Decoder",
+      "category": "개발 도구",
+      "description": "JWT를 넣으면 헤더와 페이로드를 나눠 보여 줍니다. 값을 편집하고 토큰의 서명도 검증할 수 있습니다.",
+      "thumbnail": "/assets/projects/jwt.huny.dev.webp",
+      "en": {
+        "title": "JWT Encoder/Decoder",
+        "category": "Developer tool",
+        "description": "Paste a JSON Web Token to inspect its header and payload, edit claims, and verify the signature."
+      },
+      "tint": "#b9c4d6",
+      "zoom": 1.15,
+      "origin": "48% 36%"
+    },
+    {
+      "url": "https://svg2png.huny.dev/",
+      "title": "SVG → PNG",
+      "category": "이미지 변환",
+      "description": "SVG 코드를 입력해 PNG로 미리 보고 이미지 링크를 만듭니다. 링크에서 이미지 크기와 배경색을 지정할 수 있습니다.",
+      "thumbnail": "/assets/projects/svg2png.huny.dev.webp",
+      "en": {
+        "title": "SVG → PNG",
+        "category": "Image conversion",
+        "description": "Enter SVG markup to preview a PNG and get an image link. Set the size and background color in the link."
+      },
+      "tint": "#b2d5c6",
+      "zoom": 1,
+      "origin": "50% 50%"
     }
   ]
 }

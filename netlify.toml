@@ -1,6 +1,6 @@
 [build]
   publish = "dist"
-  command = "npm run build"
+  command = "python3 scripts/build.py"
 
 # Ensure fresh fetch of apps.json on every request
 [[headers]]
