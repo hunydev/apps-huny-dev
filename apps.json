@@ -16,6 +16,21 @@
       "origin": "35% 35%"
     },
     {
+      "url": "https://hwanse.dev/",
+      "title": "맹호박사",
+      "category": "환세취호전 팬 사이트",
+      "description": "환세취호전 비공식 팬 사이트입니다. 미니게임을 즐기고, 윈도우 11에서 물약 개수가 잘려 보이는 문제를 고친 과정과 몬스터 대결 영상을 살펴볼 수 있습니다.",
+      "thumbnail": "/assets/projects/hwanse.dev.webp",
+      "en": {
+        "title": "Maengho Baksa",
+        "category": "Game fan site",
+        "description": "An unofficial fan site for Hwanse Chwihojeon (환세취호전). Play minigames, see how a Windows 11 font fix restored missing potion counts, and watch monster battles in the arena."
+      },
+      "tint": "#f7bf73",
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    {
       "url": "https://keyboard.huny.dev/",
       "title": "KeyBoard.js",
       "description": "한글·영문·가나·주음 키보드를 브라우저에서 시험합니다. 시뮬레이터에서 키에 색을 입히고 누르는 순서를 지정해 입력 이벤트를 확인할 수 있습니다.",
