@@ -22,6 +22,17 @@ let raf=0,previousTime=null,flow=1,wheelRemaining=0;
 if(location.protocol==='file:') document.querySelector('.language').href=copy.fileSwitch;
 document.querySelector('#total').textContent=works.length;
 dialog.querySelector('#detail-total').textContent=String(works.length).padStart(2,'0');
+let results=null;
+const finder=AppSearch.mount(works,{
+  before:document.querySelector('.language'),
+  onChange(){wheelRemaining=0;gesture=null;clearKeyFocus();refreshPlayback();},
+  select(ids,position){
+    results=ids;
+    priorFocus=null;priorWork=null;backdropPress=false;ignoreOpeningClick=false;
+    showWork(ids[position]);
+    dialog.showModal();dialog.scrollTop=0;
+  }
+});
 
 function newFrame(id) {
   const work=works[id],frame=frameTemplate.content.firstElementChild.cloneNode(true);
@@ -64,7 +75,7 @@ function tick(time){
   raf=0;playState();
 }
 function playState(){
-  if((paused&&!wheelRemaining)||document.hidden||dialog.open||keyFocus||gesture){
+  if((paused&&!wheelRemaining)||document.hidden||dialog.open||finder.panel.open||keyFocus||gesture){
     cancelAnimationFrame(raf);raf=0;previousTime=null;
   }else if(!raf && lanes.length){
     raf=requestAnimationFrame(tick);
@@ -157,13 +168,19 @@ function showWork(index){
   detailView.description.textContent=work.description;
   detailView.image.alt=work.title+' '+copy.screenshot;
   detailView.image.src=work.image;
-  detailView.number.textContent=String(index+1).padStart(2,'0');
+  const count=results?results.length:works.length;
+  const position=results?results.indexOf(index):index;
+  detailView.number.textContent=String(position+1).padStart(2,'0');
+  dialog.querySelector('#detail-total').textContent=String(count).padStart(2,'0');
+  for(const button of dialog.querySelectorAll('.sheet-nav button'))button.disabled=count<2;
   detailView.visit.href=work.url;
 }
 function stepWork(direction){
-  showWork(wrap(activeWork+direction,works.length));
+  if(results)showWork(results[wrap(results.indexOf(activeWork)+direction,results.length)]);
+  else showWork(wrap(activeWork+direction,works.length));
 }
 function details(plate,fromTouch=false) {
+  results=null;
   const index=Number(plate.dataset.work);
   ignoreOpeningClick=fromTouch;
   priorFocus=plate;priorWork=index;wheelRemaining=0;clearKeyFocus();
@@ -225,7 +242,7 @@ wall.addEventListener('touchmove',event=>{
   if(gesture?.dragged && event.touches.length===1 && event.cancelable)event.preventDefault();
 },{passive:false});
 window.addEventListener('wheel',event=>{
-  if(dialog.open||event.ctrlKey||event.metaKey||gesture)return;
+  if(dialog.open||finder.panel.open||event.ctrlKey||event.metaKey||gesture)return;
   const delta=event.deltaY||event.deltaX;
   if(!delta)return;
   event.preventDefault();
@@ -267,6 +284,11 @@ dialog.addEventListener('click',event=>{
 });
 dialog.addEventListener('close',()=>{
   if(dialog.open)return;
+  if(results){
+    results=null;
+    if(finder.panel.open)finder.restore();
+    refreshPlayback();return;
+  }
   const target=priorFocus?.isConnected?priorFocus:wall.querySelector('[data-work="'+priorWork+'"]:not([tabindex="-1"])');
   if(target && (document.activeElement===document.body || dialog.contains(document.activeElement)))target.focus({preventScroll:true});
   refreshPlayback();
