@@ -16,6 +16,21 @@
       "origin": "35% 35%"
     },
     {
+      "url": "https://chimera.huny.dev/",
+      "title": "Chimera",
+      "category": "말과 노래의 원리",
+      "description": "같은 문장을 평서문과 의문문으로 듣고, 선율이나 비브라토를 더해 비교해 보세요. 성도 단면 애니메이션과 파형으로 발음에 따라 혀와 입술이 어떻게 움직이고 소리가 달라지는지 살펴볼 수 있습니다.",
+      "thumbnail": "/assets/projects/chimera.huny.dev.webp",
+      "en": {
+        "title": "Chimera",
+        "category": "Speech and singing",
+        "description": "Hear the same Korean sentence as a statement, a question, or a melody with vibrato. Watch the tongue and lips move in an animated cross section of the vocal tract and follow each sound on the waveform."
+      },
+      "tint": "#7ce4ce",
+      "zoom": 1.08,
+      "origin": "50% 15%"
+    },
+    {
       "url": "https://silence.huny.dev/",
       "title": "Silence",
       "category": "묵음 분석",
