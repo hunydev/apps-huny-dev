@@ -4,6 +4,8 @@
 // Use hosts, not positions: the daily catalog can insert or reorder entries.
 const AppSearch = (() => {
   const tasks = {
+    'sejong': '세종 세종시 세종특별자치시 정부세종청사 이응다리 호수공원 나성동 조치원 도시 입체지도 지도 디지털트윈 명소 랜드마크 투어 건물 단면 비행 보행 야경 3d sejong city map digital twin tour landmark fly walk buildings',
+    'inspect': '인스펙트 도메인 웹주소 등록일 만료일 등록기관 호스팅 기술스택 프레임워크 단축링크 단축주소 리다이렉트 목적지 메타태그 인증서 피싱 url domain dns rdap hosting registration registrar technology framework stack redirect shortened destination tls certificate phishing',
     'huny.dev': '후니데브 홈 홈페이지 프로필 개발자 소개 포트폴리오 에디터 작업물 hunydev homepage portfolio profile',
     'mascot': '마스코트 후니버드 후니새 캐릭터 에셋 애셋 아카이브 갤러리 일러스트 표정 포즈 몸짓 짤 움짤 움직이는그림 움직이는이미지 스티커 마크다운 삽입코드 mascot bird character assets poses expressions stickers animated gif gifs markdown',
     'chimera': '키메라 발음 발성 말하기 성대 혀 입술 성도 소리나는원리 노래 음색 억양 선율 비브라토 음성합성 vocal tract articulation pronounce pronunciation sing singing speech intonation',
@@ -60,6 +62,8 @@ const AppSearch = (() => {
   const stem = t => t.replace(/(으로부터|에서|으로|이나|하고|부터|이나|하면|하는|하려고|하고싶어|하기|하고싶다|하고싶어요|까지|처럼|해서|해줘|했어|이야|이랑|하려면|거나|하는데|을|를|에|가|이|와|과|은|는|로|도|의|좀|해|한)$/,'').replace(/([a-z]{3,})s$/,'$1');
   const hostKey = host => host.replace(/\.huny\.dev$/, '');
   const phrases = {
+    sejong: ['3D 지도','도시 둘러보기','세종 여행','정부 청사','세종 구경','세종시를 걷','3d city','digital twin'],
+    inspect: ['무슨 기술','어떤 기술','뭘로 만들','뭘로 만든','기술 스택','어디서 호스팅','단축 URL','짧은 링크','링크가 어디','tech stack','built with','short link','domain registration'],
     mascot: ['후니 캐릭터','후니 이미지','후니 그림','움직이는 후니','후니의 표정','후니 짤','코딩하는 후니','huny bird','huny character','animated mascot'],
     pulse: ['개발 일지','기술 메모'],
     fsd: ['self driving','자율 주행'],

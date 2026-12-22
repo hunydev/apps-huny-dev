@@ -5,6 +5,8 @@ const {apps}=require('../apps.json');
 
 // Test the task, not just the product name. Both editions accept both languages.
 const tasks={
+  sejong:['세종시 명소를 3D 지도로 둘러보고 싶어','explore a digital twin of Sejong'],
+  inspect:['단축 링크가 어디로 연결되는지 확인','what tech stack is this website built with'],
   huny:['개발자 홈페이지','developer portfolio'],
   mascot:['코딩하는 후니 움짤 찾기','animated mascot for my README'],
   chimera:['노래할 때 혀와 입술 움직임','vocal tract animation'],
