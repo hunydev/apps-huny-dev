@@ -6,6 +6,7 @@ const {apps}=require('../apps.json');
 // Test the task, not just the product name. Both editions accept both languages.
 const tasks={
   huny:['개발자 홈페이지','developer portfolio'],
+  mascot:['코딩하는 후니 움짤 찾기','animated mascot for my README'],
   chimera:['노래할 때 혀와 입술 움직임','vocal tract animation'],
   silence:['녹음에서 소리가 없는 부분 찾기','silent gaps in a recording'],
   toys:['아이에게 동물 울음소리 들려주기','animal sounds for kids'],

@@ -16,6 +16,21 @@
       "origin": "35% 35%"
     },
     {
+      "url": "https://mascot.huny.dev/",
+      "title": "Huny Bird",
+      "category": "공식 마스코트 아카이브",
+      "description": "노트북으로 코딩하거나 로켓을 탄 후니를 찾아보세요. 표정과 동작별로 PNG와 움직이는 GIF를 고르고, 이미지 주소나 Markdown·HTML 코드를 복사할 수 있습니다.",
+      "thumbnail": "/assets/projects/mascot.huny.dev.webp",
+      "en": {
+        "title": "Huny Bird",
+        "category": "Official mascot archive",
+        "description": "Find Huny coding on a laptop or riding a rocket. Browse PNGs and animated GIFs by expression or pose, then copy an image URL, Markdown snippet, or HTML tag."
+      },
+      "tint": "#ffcd69",
+      "zoom": 1.28,
+      "origin": "50% 62%"
+    },
+    {
       "url": "https://chimera.huny.dev/",
       "title": "Chimera",
       "category": "말과 노래의 원리",

@@ -5,6 +5,7 @@
 const AppSearch = (() => {
   const tasks = {
     'huny.dev': '후니데브 홈 홈페이지 프로필 개발자 소개 포트폴리오 에디터 작업물 hunydev homepage portfolio profile',
+    'mascot': '마스코트 후니버드 후니새 캐릭터 에셋 애셋 아카이브 갤러리 일러스트 표정 포즈 몸짓 짤 움짤 움직이는그림 움직이는이미지 스티커 마크다운 삽입코드 mascot bird character assets poses expressions stickers animated gif gifs markdown',
     'chimera': '키메라 발음 발성 말하기 성대 혀 입술 성도 소리나는원리 노래 음색 억양 선율 비브라토 음성합성 vocal tract articulation pronounce pronunciation sing singing speech intonation',
     'silence': '무음 묵음 침묵 정적 공백 빈구간 소리없는 소리가없는 조용한구간 소리안나는 쉬는구간 녹음 오디오 음성 음량 분석 제로패딩 silence silent quiet gaps pauses detection padding csv',
     'toys': '아이 아기 유아 어린이 장난감 놀이 동물 울음소리 효과음 소리맞히기 낱말 악기 연주 toddler kids children toy animal sounds soundboard',
@@ -59,6 +60,7 @@ const AppSearch = (() => {
   const stem = t => t.replace(/(으로부터|에서|으로|이나|하고|부터|이나|하면|하는|하려고|하고싶어|하기|하고싶다|하고싶어요|까지|처럼|해서|해줘|했어|이야|이랑|하려면|거나|하는데|을|를|에|가|이|와|과|은|는|로|도|의|좀|해|한)$/,'').replace(/([a-z]{3,})s$/,'$1');
   const hostKey = host => host.replace(/\.huny\.dev$/, '');
   const phrases = {
+    mascot: ['후니 캐릭터','후니 이미지','후니 그림','움직이는 후니','후니의 표정','후니 짤','코딩하는 후니','huny bird','huny character','animated mascot'],
     pulse: ['개발 일지','기술 메모'],
     fsd: ['self driving','자율 주행'],
     note: ['speech to text','audio to text','voice to text','말을 글로','녹음한 내용','회의 정리','말을 텍스트','목소리를 글','녹음 파일을 글'],
