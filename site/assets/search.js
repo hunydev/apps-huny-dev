@@ -4,6 +4,8 @@
 // Use hosts, not positions: the daily catalog can insert or reorder entries.
 const AppSearch = (() => {
   const tasks = {
+    'roket': '로켓 로케트 스타십 스타쉽 스페이스엑스 슈퍼헤비 부스터 우주선 인공위성 우주비행 발사대 발사탑 재진입 궤도 귀환 회수 착륙 재사용 더블캐치 rocket spacex starship booster orbit satellite reentry reusable launch landing recovery',
+    'xr': '확장현실 증강현실 혼합현실 가상현실 공간컴퓨팅 스마트안경 헤드셋 광학 위치추적 엑스알 브이알 에이알 ar mr vr xr headset optics tracking glasses augmented mixed virtual extended reality',
     'runtime': '런타임 런처 실행기 윈도우 윈도 Windows 고전게임 레트로게임 옛날게임 게임실행 실행파일 호환 로컬파일 설치없이 세이브 웹어셈블리 wasm webassembly x86 win32 exe launcher compatibility local retro games',
     'sing': '키메라싱 가창 가창합성 보컬 보컬합성 노래합성 악보 음표 한글가사 가사편집 조옮김 창법 반주 노래부르기 노래해 비브라토 score sheetmusic lyrics vocal vocals singing synthesizer transpose accompaniment',
     'sejong': '세종 세종시 세종특별자치시 정부세종청사 이응다리 호수공원 나성동 조치원 도시 입체지도 지도 디지털트윈 명소 랜드마크 투어 건물 단면 비행 보행 야경 3d sejong city map digital twin tour landmark fly walk buildings',
@@ -64,6 +66,8 @@ const AppSearch = (() => {
   const stem = t => t.replace(/(으로부터|에서|으로|이나|하고|부터|이나|하면|하는|하려고|하고싶어|하기|하고싶다|하고싶어요|까지|처럼|해서|해줘|했어|이야|이랑|하려면|거나|하는데|을|를|에|가|이|와|과|은|는|로|도|의|좀|해|한)$/,'').replace(/([a-z]{3,})s$/,'$1');
   const hostKey = host => host.replace(/\.huny\.dev$/, '');
   const phrases = {
+    roket: ['로켓 발사','로켓을 회수','우주로 쏘','로켓이 돌아','스페이스 X','더블 캐치','double catch','launch tower','rocket launch'],
+    xr: ['가상 현실','증강 현실','혼합 현실','확장 현실','AR과 VR','AR이랑 VR','VR 안경','XR field guide','virtual reality','augmented reality','mixed reality'],
     runtime: ['윈도우 게임','윈도 게임','게임 실행','게임을 실행','설치 없이 게임','브라우저에서 게임','windows game','play a retro game','run a game'],
     sing: ['키메라 싱','가사를 넣','가사로 노래','가사를 노래','노래를 불러','노래하게','악보로 노래','악보를 노래','sheet music','sing a score','sing korean lyrics','singing voice'],
     sejong: ['3D 지도','도시 둘러보기','세종 여행','정부 청사','세종 구경','세종시를 걷','3d city','digital twin'],

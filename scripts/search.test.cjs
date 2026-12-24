@@ -5,6 +5,8 @@ const {apps}=require('../apps.json');
 
 // Test the task, not just the product name. Both editions accept both languages.
 const tasks={
+  roket:['스타십 로켓은 어떻게 돌아와?','how does the rocket booster return to the launch tower'],
+  xr:['증강현실이랑 가상현실의 차이','what is the difference between AR and VR'],
   runtime:['옛날 윈도우 게임을 브라우저에서 실행하고 싶어','play a Windows game without installing it'],
   sing:['악보에 한글 가사를 넣고 노래를 듣고 싶어','sing Korean lyrics from sheet music'],
   sejong:['세종시 명소를 3D 지도로 둘러보고 싶어','explore a digital twin of Sejong'],
