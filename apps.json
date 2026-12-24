@@ -16,6 +16,36 @@
       "origin": "35% 35%"
     },
     {
+      "url": "https://runtime.huny.dev/",
+      "title": "Runtime",
+      "category": "Windows 게임 실행기",
+      "description": "보유한 Windows 게임 폴더를 선택하면 설치나 업로드 없이 브라우저에서 실행합니다. 현재 게임 한 종을 실험적으로 지원하며, 저장한 진행 상황은 같은 브라우저에서 이어갈 수 있습니다.",
+      "thumbnail": "/assets/projects/runtime.huny.dev.webp",
+      "en": {
+        "title": "Runtime",
+        "category": "Windows game launcher",
+        "description": "Select your own Windows game files to play in a browser without installing or uploading them. Runtime currently supports one game experimentally and saves your progress in the same browser."
+      },
+      "tint": "#72d7c4",
+      "zoom": 1.08,
+      "origin": "50% 30%"
+    },
+    {
+      "url": "https://sing.huny.dev/",
+      "title": "Chimera Sing",
+      "category": "악보 기반 가창 합성",
+      "description": "악보의 음표와 한글 가사를 고치고 목소리와 창법을 골라 노래를 들어봅니다. 노래하는 동안 혀와 입술의 움직임을 성도 단면에서 살펴보고, 결과를 WAV로 저장할 수 있습니다.",
+      "thumbnail": "/assets/projects/sing.huny.dev.webp",
+      "en": {
+        "title": "Chimera Sing",
+        "category": "Singing voice synthesis",
+        "description": "Edit notes and Korean lyrics on a score, then choose a voice and singing style. Watch the tongue and lips move in a cross section of the vocal tract as the song plays, or export the result as a WAV file."
+      },
+      "tint": "#c8bcff",
+      "zoom": 1.04,
+      "origin": "50% 45%"
+    },
+    {
       "url": "https://sejong.huny.dev/",
       "title": "세종 3D",
       "category": "도시 디지털 트윈",

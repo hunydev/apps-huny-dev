@@ -5,6 +5,8 @@ const {apps}=require('../apps.json');
 
 // Test the task, not just the product name. Both editions accept both languages.
 const tasks={
+  runtime:['옛날 윈도우 게임을 브라우저에서 실행하고 싶어','play a Windows game without installing it'],
+  sing:['악보에 한글 가사를 넣고 노래를 듣고 싶어','sing Korean lyrics from sheet music'],
   sejong:['세종시 명소를 3D 지도로 둘러보고 싶어','explore a digital twin of Sejong'],
   inspect:['단축 링크가 어디로 연결되는지 확인','what tech stack is this website built with'],
   huny:['개발자 홈페이지','developer portfolio'],
