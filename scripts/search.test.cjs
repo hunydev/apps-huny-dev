@@ -5,6 +5,8 @@ const {apps}=require('../apps.json');
 
 // Test the task, not just the product name. Both editions accept both languages.
 const tasks={
+  ffmpeg:['카톡으로 보낼 동영상 용량을 줄이고 싶어','extract audio from a video'],
+  human:['얼굴 사진 한 장으로 3D 아바타 만들기','make a 3D face from a photo'],
   orbit:['고객별 견적서와 입금 내역을 관리하고 싶어','track client quotes and invoices'],
   tabler:['제품별 UI 컴포넌트와 테마 관리','manage a design system and product themes'],
   roket:['스타십 로켓은 어떻게 돌아와?','how does the rocket booster return to the launch tower'],

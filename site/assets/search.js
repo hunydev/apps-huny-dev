@@ -4,6 +4,8 @@
 // Use hosts, not positions: the daily catalog can insert or reorder entries.
 const AppSearch = (() => {
   const tasks = {
+    'ffmpeg': '에프에프엠펙 동영상 영상편집 미디어 인코딩 포맷변환 확장자 압축 용량 줄이기 자르기 잘라 합치기 병합 이어붙이기 움짤 자막 배속 역재생 워터마크 회전 크롭 음원추출 프레임추출 mp4 mp3 mov mkv webm wav flac gif srt vtt video compress trim crop merge transcode subtitles watermark',
+    'human': '디지털휴먼 얼굴 얼굴형 아바타 웹캠 표정 시선 체형 전신 포즈 손동작 인체 손가락 표정추적 페이셜 모션캡처 3d gnm avatar face facial expression webcam body pose hands',
     'orbit': '오빗 오르빗 에이전시 고객관리 고객지원 영업 거래처 클라이언트 외주 견적 견적서 청구 청구서 인보이스 수금 입금 미수금 프로젝트관리 crm agency clients quotes estimates invoice billing payments sales leads',
     'tabler': '태블러 테이블러 디자인시스템 컴포넌트 구성요소 테마 디자인에셋 디자인가이드 ui tabler design component theme library',
     'roket': '로켓 로케트 스타십 스타쉽 스페이스엑스 슈퍼헤비 부스터 우주선 인공위성 우주비행 발사대 발사탑 재진입 궤도 귀환 회수 착륙 재사용 더블캐치 rocket spacex starship booster orbit satellite reentry reusable launch landing recovery',
@@ -68,6 +70,8 @@ const AppSearch = (() => {
   const stem = t => t.replace(/(으로부터|에서|으로|이나|하고|부터|이나|하면|하는|하려고|하고싶어|하기|하고싶다|하고싶어요|까지|처럼|해서|해줘|했어|이야|이랑|하려면|거나|하는데|을|를|에|가|이|와|과|은|는|로|도|의|좀|해|한)$/,'').replace(/([a-z]{3,})s$/,'$1');
   const hostKey = host => host.replace(/\.huny\.dev$/, '');
   const phrases = {
+    ffmpeg: ['영상 편집','영상 변환','오디오 변환','영상 용량','용량을 줄','용량 줄','소리만 추출','소리만 빼','동영상 자르','영상을 잘라','움짤 만들','gif 만들','compress video','reduce video size','extract audio','video to gif','convert audio'],
+    human: ['3d 얼굴','얼굴 사진','내 얼굴','표정 따라','표정을 따라','전신 모델','손 포즈','디지털 휴먼','3d face','digital human','facial expressions','face tracking'],
     orbit: ['고객 관리','고객 문의','프로젝트 관리','견적 승인','입금 확인','웹 에이전시','client management','client projects','web agency','track payments'],
     tabler: ['디자인 시스템','제품 테마','디자인 플랫폼','UI 컴포넌트','컴포넌트 관리','design system','design platform','ui components','product themes'],
     roket: ['로켓 발사','로켓을 회수','우주로 쏘','로켓이 돌아','스페이스 X','더블 캐치','double catch','launch tower','rocket launch'],

@@ -16,6 +16,36 @@
       "origin": "35% 35%"
     },
     {
+      "url": "https://ffmpeg.huny.dev/",
+      "title": "FFmpeg Studio",
+      "category": "영상·오디오 변환과 편집",
+      "description": "브라우저에서 영상과 오디오 형식을 바꾸고 목표 용량에 맞춰 파일을 압축합니다. 영상에서 소리만 추출하거나, 원하는 구간을 잘라 GIF로 만들고 자막을 넣을 수 있습니다.",
+      "thumbnail": "/assets/projects/ffmpeg.huny.dev.webp",
+      "en": {
+        "title": "FFmpeg Studio",
+        "category": "Media conversion and editing",
+        "description": "Convert audio and video in your browser and compress files to a target size. Extract audio from a video, turn a clip into a GIF, or add subtitles."
+      },
+      "tint": "#77deca",
+      "zoom": 1.02,
+      "origin": "50% 30%"
+    },
+    {
+      "url": "https://human.huny.dev/",
+      "title": "GNM 디지털 휴먼",
+      "category": "3D 얼굴·전신 모델",
+      "description": "얼굴 사진 한 장으로 3D 얼굴을 만들고 웹캠으로 내 표정을 따라 하게 할 수 있습니다. 전신 모델의 체형과 손동작도 조절해 보는 Google GNM 기반 비공식 데모입니다.",
+      "thumbnail": "/assets/projects/human.huny.dev.webp",
+      "en": {
+        "title": "GNM Digital Human",
+        "category": "3D face and body models",
+        "description": "Create a 3D face from a photo and use your webcam to mirror your expressions. This unofficial demo of Google’s GNM also lets you adjust body shape and pose the hands of a full-body model."
+      },
+      "tint": "#edbf98",
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    {
       "url": "https://orbit.huny.dev/",
       "title": "Orbit",
       "category": "웹 에이전시 업무 관리",
