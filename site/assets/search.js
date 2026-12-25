@@ -4,6 +4,8 @@
 // Use hosts, not positions: the daily catalog can insert or reorder entries.
 const AppSearch = (() => {
   const tasks = {
+    'orbit': '오빗 오르빗 에이전시 고객관리 고객지원 영업 거래처 클라이언트 외주 견적 견적서 청구 청구서 인보이스 수금 입금 미수금 프로젝트관리 crm agency clients quotes estimates invoice billing payments sales leads',
+    'tabler': '태블러 테이블러 디자인시스템 컴포넌트 구성요소 테마 디자인에셋 디자인가이드 ui tabler design component theme library',
     'roket': '로켓 로케트 스타십 스타쉽 스페이스엑스 슈퍼헤비 부스터 우주선 인공위성 우주비행 발사대 발사탑 재진입 궤도 귀환 회수 착륙 재사용 더블캐치 rocket spacex starship booster orbit satellite reentry reusable launch landing recovery',
     'xr': '확장현실 증강현실 혼합현실 가상현실 공간컴퓨팅 스마트안경 헤드셋 광학 위치추적 엑스알 브이알 에이알 ar mr vr xr headset optics tracking glasses augmented mixed virtual extended reality',
     'runtime': '런타임 런처 실행기 윈도우 윈도 Windows 고전게임 레트로게임 옛날게임 게임실행 실행파일 호환 로컬파일 설치없이 세이브 웹어셈블리 wasm webassembly x86 win32 exe launcher compatibility local retro games',
@@ -66,6 +68,8 @@ const AppSearch = (() => {
   const stem = t => t.replace(/(으로부터|에서|으로|이나|하고|부터|이나|하면|하는|하려고|하고싶어|하기|하고싶다|하고싶어요|까지|처럼|해서|해줘|했어|이야|이랑|하려면|거나|하는데|을|를|에|가|이|와|과|은|는|로|도|의|좀|해|한)$/,'').replace(/([a-z]{3,})s$/,'$1');
   const hostKey = host => host.replace(/\.huny\.dev$/, '');
   const phrases = {
+    orbit: ['고객 관리','고객 문의','프로젝트 관리','견적 승인','입금 확인','웹 에이전시','client management','client projects','web agency','track payments'],
+    tabler: ['디자인 시스템','제품 테마','디자인 플랫폼','UI 컴포넌트','컴포넌트 관리','design system','design platform','ui components','product themes'],
     roket: ['로켓 발사','로켓을 회수','우주로 쏘','로켓이 돌아','스페이스 X','더블 캐치','double catch','launch tower','rocket launch'],
     xr: ['가상 현실','증강 현실','혼합 현실','확장 현실','AR과 VR','AR이랑 VR','VR 안경','XR field guide','virtual reality','augmented reality','mixed reality'],
     runtime: ['윈도우 게임','윈도 게임','게임 실행','게임을 실행','설치 없이 게임','브라우저에서 게임','windows game','play a retro game','run a game'],

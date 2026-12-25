@@ -5,6 +5,8 @@ const {apps}=require('../apps.json');
 
 // Test the task, not just the product name. Both editions accept both languages.
 const tasks={
+  orbit:['고객별 견적서와 입금 내역을 관리하고 싶어','track client quotes and invoices'],
+  tabler:['제품별 UI 컴포넌트와 테마 관리','manage a design system and product themes'],
   roket:['스타십 로켓은 어떻게 돌아와?','how does the rocket booster return to the launch tower'],
   xr:['증강현실이랑 가상현실의 차이','what is the difference between AR and VR'],
   runtime:['옛날 윈도우 게임을 브라우저에서 실행하고 싶어','play a Windows game without installing it'],
