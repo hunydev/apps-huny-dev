@@ -4,6 +4,10 @@
 // Use hosts, not positions: the daily catalog can insert or reorder entries.
 const AppSearch = (() => {
   const tasks = {
+    'api': '서버리스 음성합성API 연동 호출 엔드포인트 개발자 에이전트 인증 API키 api rest mcp serverless openapi oauth playground gateway endpoint integration huny-speech-1',
+    'stt': '음성인식 녹취 녹음 받아쓰기 받아적 전사 녹취록 마이크 말한내용 말한걸 말하면 말하는걸 말한거 말소리 글로 글자 텍스트변환 음성을텍스트 자막생성 자동자막 타임스탬프 stt speech to text transcribe transcription dictation microphone recording timestamps subtitles captions srt vtt',
+    'ocr': '문자인식 글자인식 글자추출 텍스트추출 글씨 스캔 스크린샷 캡처 캡쳐 사진속 이미지속 문서인식 ocr screenshot screenshots scan scanned recognize extract recognition',
+    'cut': '누끼 누끼따기 오려내기 오브젝트 피사체 배경제거 배경삭제 배경지우기 투명배경 스티커 cutout background removal transparent sticker isolate',
     'ffmpeg': '에프에프엠펙 동영상 영상편집 미디어 인코딩 포맷변환 확장자 압축 용량 줄이기 자르기 잘라 합치기 병합 이어붙이기 움짤 자막 배속 역재생 워터마크 회전 크롭 음원추출 프레임추출 mp4 mp3 mov mkv webm wav flac gif srt vtt video compress trim crop merge transcode subtitles watermark',
     'human': '디지털휴먼 얼굴 얼굴형 아바타 웹캠 표정 시선 체형 전신 포즈 손동작 인체 손가락 표정추적 페이셜 모션캡처 3d gnm avatar face facial expression webcam body pose hands',
     'orbit': '오빗 오르빗 에이전시 고객관리 고객지원 영업 거래처 클라이언트 외주 견적 견적서 청구 청구서 인보이스 수금 입금 미수금 프로젝트관리 crm agency clients quotes estimates invoice billing payments sales leads',
@@ -31,7 +35,7 @@ const AppSearch = (() => {
     'keyboard': '키보드 자판 가상키보드 타이핑 입력기 한글입력 다국어 키입력 키이벤트 virtual keyboard typing key events',
     'hwanse.dev': '환세취호전 환세 고전게임 레트로 미니게임 공략 팬사이트 아타호 호랑이 retro game fan hwanse',
     'aimg': '사진 그림 이미지 스타일변환 필터 화풍 변신 바꾸 셀카 일러스트 만화 그림체 프롬프트 AI이미지 picture photo image restyle stylize style transfer filter illustration portrait',
-    'note': '회의 회의록 미팅 강의 수업 녹취 녹음 음성메모 받아쓰기 녹취록 전사 화자 대화 인터뷰기록 회의내용 요약 정리 글로 글자 텍스트변환 음성을텍스트 말한내용 말한걸 말하면 말하는걸 말한거 말소리 받아적 음성인식 stt speech to text transcribe transcription voice memo notes meeting minutes speaker dictation recording summarize lecture',
+    'note': '회의 회의록 미팅 강의 수업 녹취 녹음 음성메모 녹취록 전사 화자 대화 인터뷰기록 회의내용 요약 정리 voice memo notes meeting minutes speaker recording summarize lecture',
     'riano.app': '리아노 수학 과학 실험 공부 개념 학습 교육 그래프 물리 함수 시뮬레이션 시각화 math physics science learn interactive graph simulation education',
     'help': '원격지원 원격도움 컴퓨터도움 화면공유 화면보여 화면보면서 화면같이 화면을같이 같이보 원격 화면상담 screenshare screen sharing remote help assistance support',
     'qa': '버그 오류 신고 제보 이슈 티켓 테스트 테스터 품질관리 재현 결함 리포트 소프트웨어테스트 bug report tickets test issue tracker reproduction testing',
@@ -50,7 +54,7 @@ const AppSearch = (() => {
     'clock': '시계 시간 현재시각 몇시 밀리초 초단위 아날로그 정확한시간 실시간시계 time clock millisecond analog precise',
     'unicode': '유니코드 이모지 이모티콘 문자코드 코드포인트 글자 바이트 한글 인코딩 깨짐 utf8 utf16 utf32 emoji character codepoint encoding bytes',
     'render': '스크린샷 스크린숏 스크린샷찍 캡처 캡쳐 갈무리 사이트화면 웹페이지 웹사이트 주소로 링크미리보기 화면저장 screenshot capture webpage website snapshot url link preview',
-    'tts': '음성합성 글읽기 읽어 읽기 문장읽 텍스트읽 대신읽 소리내 말해 텍스트를음성 글을음성 목소리 말하기 음높이 말속도 읽는속도 text to speech speak read aloud voice synthesis synthesizer tts',
+    'tts': '음성합성 글읽기 읽어 읽기 문장읽 텍스트읽 대신읽 소리내 말해 텍스트를음성 글을음성 목소리 말하기 발음편집 원고 낭독 내레이션 나레이션 억양 다국어 9개언어 22종 text to speech speak read aloud voice synthesis synthesizer tts pronunciation narration mp3 wav',
     'ttf': '정규화 전처리 숫자 기호 단위 금액 가격 날짜 시간 시각 발음 읽는법 한글로 풀어쓰기 읽는방법 읽는형태 읽도록 읽을수 음성합성 tts normalization normalize preprocessing numbers symbols currency pronunciation',
     'pulse': '개발일지 개발노트 짧은글 기술기록 기술메모 개발로그 개발기 개발기록 devlog journal engineering log notes',
     'base64': '베이스64 진법 변환 인코딩 디코딩 인코더 디코더 바이너리 바이트 16진수 64진수 hex base16 base32 base58 base64 base85 encode decode encoding decoding converter bytes',
@@ -83,7 +87,11 @@ const AppSearch = (() => {
     mascot: ['후니 캐릭터','후니 이미지','후니 그림','움직이는 후니','후니의 표정','후니 짤','코딩하는 후니','huny bird','huny character','animated mascot'],
     pulse: ['개발 일지','기술 메모'],
     fsd: ['self driving','자율 주행'],
-    note: ['speech to text','audio to text','voice to text','말을 글로','녹음한 내용','회의 정리','말을 텍스트','목소리를 글','녹음 파일을 글'],
+    api: ['음성 합성 API','TTS API','speech API','MCP 서버','remote MCP','REST API'],
+    stt: ['speech to text','audio to text','voice to text','말을 글로','말을 텍스트','목소리를 글','녹음 파일을 글','자막을 만들','자동 자막','generate subtitles'],
+    ocr: ['사진에서 글','이미지에서 글','사진 속 글','이미지 속 글','글자 복사','텍스트 추출','image to text','text from a photo','text from an image','text from a screenshot'],
+    cut: ['배경을 지','배경 지우','배경을 없','배경을 제거','투명 png','remove background','remove the background','cut out','transparent png'],
+    note: ['회의 정리','회의록','회의를 글로','meeting recording','meeting notes'],
     tts: ['text to speech','read out loud','글을 읽','글자를 소리','문장을 음성','텍스트 음성 변환','문서를 읽','음성 변환'],
     help: ['share my screen','share a screen','화면을 보여','화면을 공유','컴퓨터 화면','화면을 다른','원격 협업'],
     qa: ['앱 테스트','테스트 관리','버그 잡','오류 신고','오류 제보','test my app'],
@@ -144,10 +152,10 @@ const AppSearch = (() => {
         else if(full.length>=2 && (doc.title.includes(full)||compact(doc.key).startsWith(full))) score=6;
         else if(doc.title.length>=4 && parts.length>1 && !/^[a-z]+$/.test(doc.title) && full.includes(doc.title)) score=7;
         if(doc.phrases.some(p=>full.includes(p))) score+=8;
+        if(doc.key==='note' && /(회의|미팅|강의|수업).{0,20}(정리|요약)/.test(full)) score+=10;
         // Direction matters: transcribing sound is the inverse of reading aloud.
-        if(doc.key==='note' && /(음성|말한|소리|녹음|오디오|대화|말을).{0,12}(글로|글자|문자|텍스트|기록|정리|받아)/.test(full)) score+=10;
+        if(doc.key==='stt' && /(음성|말한|소리|녹음|오디오|대화|말을).{0,12}(글로|글자|문자|텍스트|받아)|(audio|speech|voice)(in)?totext/.test(full)) score+=10;
         if(doc.key==='tts' && /(문장|텍스트|글자|글을|글씨).{0,12}(소리|읽|음성|말해)/.test(full)) score+=10;
-        if(doc.key==='note' && /(audio|speech|voice)(in)?totext/.test(full)) score+=10;
         if(doc.key==='wavespec' && /(목소리|노래|음악|음성|소리|음원|오디오).{0,8}(분석|측정|검사|높낮이|크기|주파수)/.test(full)) score+=9;
         let strong=score>0;
         for(const [tag,weight] of doc.tags){

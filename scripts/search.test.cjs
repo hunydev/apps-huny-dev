@@ -5,6 +5,10 @@ const {apps}=require('../apps.json');
 
 // Test the task, not just the product name. Both editions accept both languages.
 const tasks={
+  api:['음성 합성 API를 연동하고 싶어','connect a speech API via MCP','TTS API'],
+  stt:['녹음 파일을 글로 바꾸기','동영상 자동 자막 생성','turn speech into text','transcribe audio to SRT'],
+  ocr:['캡처 화면 글자 복사','사진에서 글자 추출','extract text from a screenshot'],
+  cut:['사진 배경 지우기','누끼 따기','remove the background from a photo'],
   ffmpeg:['카톡으로 보낼 동영상 용량을 줄이고 싶어','extract audio from a video'],
   human:['얼굴 사진 한 장으로 3D 아바타 만들기','make a 3D face from a photo'],
   orbit:['고객별 견적서와 입금 내역을 관리하고 싶어','track client quotes and invoices'],
@@ -32,7 +36,7 @@ const tasks={
   keyboard:['가상 자판으로 한글 입력','virtual keyboard'],
   hwanse:['환세취호전 공략','retro game fan site'],
   aimg:['내 사진을 만화처럼 바꾸고 싶어','apply an art style to my photo'],
-  note:['회의 때 녹음한 내용을 글로 정리','turn speech into text'],
+  note:['회의 때 녹음한 내용을 글로 정리','turn a meeting recording into notes'],
   riano:['수학 물리 공부','interactive math graphs'],
   help:['다른 사람과 화면을 공유하고 싶어','share my screen'],
   qa:['버그 제보하고 재현 절차 남기기','report a bug'],
@@ -51,7 +55,7 @@ const tasks={
   clock:['밀리초까지 보이는 시계','analog clock'],
   unicode:['이모지 코드 포인트','utf8 character bytes'],
   render:['주소 넣고 웹페이지 캡쳐','take a screenshot of a webpage'],
-  tts:['글을 소리 내서 읽어줘','read text aloud'],
+  tts:['글을 소리 내서 읽어줘','발음 편집 후 MP3 저장','read text aloud','text to speech'],
   ttf:['금액과 숫자를 한글로 풀어쓰기','normalize numbers for speech'],
   pulse:['개발 일지 모아보기','engineering journal'],
   base64:['베이스64 디코딩','decode base64'],

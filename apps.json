@@ -16,6 +16,66 @@
       "origin": "35% 35%"
     },
     {
+      "url": "https://api.huny.dev/",
+      "title": "HunyDev API",
+      "category": "음성 합성 API·MCP",
+      "description": "앱이나 AI 에이전트에 REST API 또는 MCP로 음성 합성 기능을 연결합니다. 연동 가이드와 요청 예제를 보고 Playground에서 직접 테스트할 수 있습니다.",
+      "thumbnail": "/assets/projects/api.huny.dev.webp",
+      "en": {
+        "title": "HunyDev API",
+        "category": "Speech API and MCP",
+        "description": "Add speech synthesis to an app or AI agent via REST or MCP. Follow the integration guide, try sample requests, and test voices in the Playground."
+      },
+      "tint": "#a5bbec",
+      "zoom": 1.05,
+      "origin": "50% 35%"
+    },
+    {
+      "url": "https://stt.huny.dev/",
+      "title": "HunyDev STT",
+      "category": "음성 받아쓰기·자막 생성",
+      "description": "브라우저에서 녹음 파일이나 동영상, 마이크로 말한 내용을 글로 옮깁니다. 시간 표시를 눌러 원음을 다시 듣고 SRT·VTT 자막으로 저장할 수 있습니다.",
+      "thumbnail": "/assets/projects/stt.huny.dev.webp",
+      "en": {
+        "title": "HunyDev STT",
+        "category": "Transcription and subtitles",
+        "description": "Transcribe audio, video, or microphone input in your browser. Click a timestamp to replay the original audio and export subtitles as SRT or VTT."
+      },
+      "tint": "#ff9881",
+      "zoom": 1.06,
+      "origin": "50% 33%"
+    },
+    {
+      "url": "https://ocr.huny.dev/",
+      "title": "HunyDev OCR",
+      "category": "이미지 글자 인식",
+      "description": "사진이나 화면 캡처에서 한글과 영문을 추출합니다. 인식한 글자의 위치를 원본에서 확인하고, 텍스트를 복사하거나 TXT·JSON으로 저장할 수 있습니다.",
+      "thumbnail": "/assets/projects/ocr.huny.dev.webp",
+      "en": {
+        "title": "HunyDev OCR",
+        "category": "Image to text",
+        "description": "Extract Korean and English text from photos and screenshots. Check each passage against the original image, then copy the text or save it as TXT or JSON."
+      },
+      "tint": "#8cadff",
+      "zoom": 1.06,
+      "origin": "50% 33%"
+    },
+    {
+      "url": "https://cut.huny.dev/",
+      "title": "HunyDev Cut",
+      "category": "배경 제거·누끼 따기",
+      "description": "사진에서 원하는 대상을 클릭해 오려 내거나 배경을 한 번에 지웁니다. 결과를 투명 PNG로 복사하거나 스티커로 모아 둘 수 있습니다.",
+      "thumbnail": "/assets/projects/cut.huny.dev.webp",
+      "en": {
+        "title": "HunyDev Cut",
+        "category": "Background removal",
+        "description": "Click an object to cut it out of a photo or remove the entire background in one step. Copy the result as a transparent PNG or save it as a sticker."
+      },
+      "tint": "#5ad5b0",
+      "zoom": 1.04,
+      "origin": "50% 33%"
+    },
+    {
       "url": "https://ffmpeg.huny.dev/",
       "title": "FFmpeg Studio",
       "category": "영상·오디오 변환과 편집",
@@ -692,18 +752,18 @@
     },
     {
       "url": "https://tts.huny.dev/",
-      "title": "Web Speech API",
-      "category": "음성 합성",
-      "description": "문장을 입력하고 브라우저의 목소리, 음높이, 속도를 바꿔 들어봅니다. 이벤트 로그에서 음성 합성 과정을 따라갈 수 있습니다.",
+      "title": "HunyDev TTS",
+      "category": "온디바이스 음성 합성",
+      "description": "브라우저에서 9개 언어와 22종의 목소리로 원고를 읽어 줍니다. 단어나 숫자의 발음을 직접 지정하고 음성을 WAV·MP3로 저장할 수 있습니다.",
       "thumbnail": "/assets/projects/tts.huny.dev.webp",
       "en": {
-        "title": "Web Speech API",
-        "category": "Speech synthesis",
-        "description": "Enter a sentence and hear it in different browser voices. Adjust pitch and speed, then follow speech synthesis events in the log."
+        "title": "HunyDev TTS",
+        "category": "On-device text to speech",
+        "description": "Turn a script into speech in your browser with 22 voices across 9 languages. Set how to pronounce individual words and numbers, then save the audio as WAV or MP3."
       },
-      "tint": "#c1ccec",
-      "zoom": 1.18,
-      "origin": "49% 36%"
+      "tint": "#ff9276",
+      "zoom": 1.06,
+      "origin": "50% 33%"
     },
     {
       "url": "https://ttf.huny.dev/",
