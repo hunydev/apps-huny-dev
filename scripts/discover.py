@@ -7,6 +7,7 @@ import re
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
+from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,33 +35,34 @@ def public_record(row):
     return True
 
 
-def inventory():
-    token = os.environ.get("CF_DNS_READ_TOKEN")
-    if token:
-        hosts = set()
-        page = 1
-        while True:
-            url = f"https://api.cloudflare.com/client/v4/zones/{ZONE}/dns_records?per_page=100&page={page}"
-            data = json.loads(get(url, {"Authorization": "Bearer " + token}))
-            if not data.get("success"):
-                raise RuntimeError("Cloudflare DNS inventory failed")
-            hosts.update(r["name"] for r in data["result"] if public_record(r))
-            if page >= data["result_info"]["total_pages"]:
-                break
-            page += 1
-        print("Inventory source: Cloudflare zone DNS")
-        return hosts
+def cloudflare():
+    token = os.environ["CF_DNS_READ_TOKEN"]
+    hosts = set()
+    page = 1
+    while True:
+        url = f"https://api.cloudflare.com/client/v4/zones/{ZONE}/dns_records?per_page=100&page={page}"
+        data = json.loads(get(url, {"Authorization": "Bearer " + token}))
+        if not data.get("success"):
+            raise RuntimeError("Cloudflare DNS inventory failed")
+        hosts.update(r["name"] for r in data["result"] if public_record(r))
+        if page >= data["result_info"]["total_pages"]:
+            return hosts
+        page += 1
 
+
+def directory_hosts():
     directory = json.loads(get("https://sites.huny.dev/api/records"))["records"]
-    hosts = {r["name"] for r in directory if r["zone_name"] == "huny.dev" and public_record(r)}
-    if not hosts:
-        raise RuntimeError("Public DNS directory returned no huny.dev records")
-    # The public directory omits some Worker domains. Supplement it with
-    # first-party published projects and homepages of public, non-fork repos.
+    return {r["name"] for r in directory if r["zone_name"] == "huny.dev" and public_record(r)}
+
+
+def gallery_hosts():
     gallery = get("https://hunydev.github.io/")
     match = re.search(r"const works\s*=\s*(\[.*?\]);\s*const copy", gallery, re.S)
-    if match:
-        hosts.update(card["host"] for card in json.loads(match[1]))
+    return {card["host"] for card in json.loads(match[1])} if match else set()
+
+
+def repo_hosts():
+    hosts = set()
     page = 1
     github_token = os.environ.get("GH_READ_TOKEN")
     headers = {"Authorization": "Bearer "+github_token} if github_token else {}
@@ -72,8 +74,37 @@ def inventory():
         if len(repos) < 100:
             break
         page += 1
-    print("Inventory source: public DNS directory, project gallery and GitHub homepages")
     return hosts
+
+
+def inventory():
+    sources = [("directory",directory_hosts),("gallery",gallery_hosts),("github",repo_hosts)]
+    if os.environ.get("CF_DNS_READ_TOKEN"):
+        sources.insert(0,("cloudflare",cloudflare))
+    hosts, used = set(), []
+    for name, read in sources:
+        try:
+            found = {h for h in read() if HOST.fullmatch(h)}
+            if not found:
+                raise ValueError("No hosts")
+        except (OSError, URLError, RuntimeError, ValueError, KeyError, TypeError) as exc:
+            print(f"::warning::{name} unavailable ({getattr(exc,'code',type(exc).__name__)}). Continuing with other sources.")
+            continue
+        hosts.update(found)
+        used.append(name)
+        if name == "cloudflare":
+            break
+    if not hosts:
+        raise RuntimeError("No project inventory available")
+    source = "cloudflare" if "cloudflare" in used else "public" if "directory" in used else "fallback"
+    message = f"Inventory: {', '.join(used)} · {len(hosts)} hosts"
+    if source == "fallback":
+        message += " · DNS unavailable. Set CF_DNS_READ_TOKEN for zone inventory."
+    print(message)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as summary:
+            print(message,file=summary)
+    return hosts, source
 
 
 def candidates():
@@ -83,11 +114,10 @@ def candidates():
     excluded = set(state["previouslyReviewed"])
     retry = state["retryAfter"]
     today = date.today().isoformat()
-    discovered = {h for h in inventory() if HOST.fullmatch(h)}
+    discovered, source = inventory()
     hosts = [h for h in discovered if h not in listed | OMIT
              and fingerprint(h) not in excluded and retry.get(fingerprint(h), "") <= today]
     batch = sorted(hosts, key=lambda h: (retry.get(fingerprint(h), ""), h))[:4]
-    source = "cloudflare" if os.environ.get("CF_DNS_READ_TOKEN") else "public"
     previous = state.get("inventory", {})
     audit = None
     if previous.get("date","")[:7] != today[:7] or previous.get("source") != source:

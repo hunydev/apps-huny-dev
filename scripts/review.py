@@ -31,7 +31,7 @@ only observable functionality. Do not include URLs, Markdown or promotional copy
 Return exactly the schema. Leave text fields empty for a rejection."""
 
 
-def capture(pw, host):
+def capture(pw, host, *, listed_url=None):
     allowed = {}
     for name in [host, "cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com",
                  "cdnjs.cloudflare.com", "unpkg.com"]:
@@ -40,7 +40,7 @@ def capture(pw, host):
         except socket.gaierror:
             continue
         if addresses and all(ipaddress.ip_address(a).is_global for a in addresses):
-            addr = addresses[0]
+            addr = next((a for a in addresses if ":" not in a), addresses[0])
             allowed[name] = addr if ":" not in addr else "[" + addr + "]"
     if host not in allowed:
         return None
@@ -48,7 +48,7 @@ def capture(pw, host):
     browser = pw.chromium.launch(channel="chrome", chromium_sandbox=True, args=["--host-resolver-rules="+rules,
         "--force-webrtc-ip-handling-policy=disable_non_proxied_udp", "--disable-quic"])
     try:
-        context = browser.new_context(viewport={"width":1440,"height":900}, locale="ko-KR",
+        context = browser.new_context(viewport={"width":1440,"height":900}, locale="ko-KR",timezone_id="Asia/Seoul",
                                       accept_downloads=False,service_workers="block", reduced_motion="reduce")
         page = context.new_page()
         def guard(route):
@@ -60,15 +60,32 @@ def capture(pw, host):
             return route.continue_()
         context.route("**/*", guard)
         context.route_web_socket("**/*", lambda ws: ws.close())
-        response = page.goto("https://"+host+"/", wait_until="domcontentloaded",timeout=25000)
+        response = page.goto(listed_url or "https://"+host+"/", wait_until="domcontentloaded",timeout=25000)
         if not response or response.status != 200 or "text/html" not in response.headers.get("content-type",""):
             return None
         page.wait_for_function("document.body && document.body.innerText.trim().length > 20",timeout=8000)
+        if listed_url:
+            page.wait_for_timeout(2500)
+            if host=="orbit.huny.dev":
+                essential=page.get_by_role("button",name="필수만",exact=True)
+                if essential.is_visible():
+                    essential.click(timeout=3000)
+                    essential.wait_for(state="hidden",timeout=3000)
         page.evaluate("""() => Promise.race([Promise.all([document.fonts.ready,
           ...Array.from(document.images).filter(i => i.getBoundingClientRect().top < innerHeight)
           .slice(0,12).map(i=>i.decode().catch(()=>{}))]),new Promise(r=>setTimeout(r,4000))])""")
         if urlsplit(page.url).netloc != host:
             return None
+        if listed_url:
+            if urlsplit(page.url).path != urlsplit(listed_url).path:
+                return None
+            if page.evaluate("""() => !!document.querySelector('input[type=password], iframe[src*="challenges.cloudflare"]')
+              || document.fonts.status !== 'loaded'
+              || Array.from(document.images).some(i=>{
+                const r=i.getBoundingClientRect();
+                return r.top<innerHeight && r.bottom>0 && r.width*r.height>12000 && !i.naturalWidth;
+              })"""):
+                return None
         evidence = {"host":host,"title":page.title()[:160],"text":page.locator("body").inner_text()[:2200]}
         shot = page.screenshot(timeout=12000, animations="disabled",caret="hide")
         return evidence, Image.open(io.BytesIO(shot)).convert("RGB")

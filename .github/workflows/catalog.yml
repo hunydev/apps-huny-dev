@@ -3,6 +3,15 @@ on:
   schedule:
     - cron: '23 19 * * *' # 04:23 Asia/Seoul
   workflow_dispatch:
+    inputs:
+      refresh_target:
+        description: "기존 캡처 점검 대상 (today, all 또는 등록된 도메인)"
+        default: today
+        type: string
+      preview:
+        description: "결과만 검토하고 커밋하지 않음"
+        default: false
+        type: boolean
 
 concurrency:
   group: apps-catalog
@@ -11,6 +20,38 @@ permissions:
   contents: read
 
 jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      publish: ${{ steps.shots.outputs.publish }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Prepare browser and Korean fonts
+        run: |
+          if ! fc-list :lang=ko | grep -q .; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq fonts-noto-cjk
+          fi
+          python3 -m venv "$RUNNER_TEMP/capture-venv"
+          "$RUNNER_TEMP/capture-venv/bin/pip" -q install playwright==1.56.0 Pillow==12.0.0
+          "$RUNNER_TEMP/capture-venv/bin/python" scripts/test_refresh.py
+      - name: Compare listed homepages with published captures
+        id: shots
+        env:
+          REFRESH_TARGET: ${{ inputs.refresh_target || 'today' }}
+        run: '"$RUNNER_TEMP/capture-venv/bin/python" scripts/refresh.py'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.shots.outputs.publish == 'yes'
+        with:
+          name: catalog-refresh
+          path: ${{ runner.temp }}/catalog-refresh/
+          retention-days: 1
+          if-no-files-found: error
+
   review:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
@@ -30,6 +71,10 @@ jobs:
       - name: Capture and review candidates
         if: steps.find.outputs.count != '0'
         run: |
+          if ! fc-list :lang=ko | grep -q .; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq fonts-noto-cjk
+          fi
           python3 -m venv "$RUNNER_TEMP/catalog-venv"
           "$RUNNER_TEMP/catalog-venv/bin/pip" -q install playwright==1.56.0 Pillow==12.0.0
           bash scripts/start-model.sh
@@ -46,8 +91,11 @@ jobs:
         run: echo 'No new or due hostnames. Model not started.' >> "$GITHUB_STEP_SUMMARY"
 
   publish:
-    needs: review
-    if: needs.review.outputs.publish == 'yes'
+    needs: [review, refresh]
+    if: >-
+      ${{ !cancelled() && !inputs.preview &&
+      ((needs.review.result == 'success' && needs.review.outputs.publish == 'yes') ||
+       (needs.refresh.result == 'success' && needs.refresh.outputs.publish == 'yes')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     permissions:
@@ -57,14 +105,25 @@ jobs:
         with:
           ref: main
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: needs.review.result == 'success' && needs.review.outputs.publish == 'yes'
         with:
           name: catalog-review
           path: ${{ runner.temp }}/catalog-review
-      - name: Validate and publish additions
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: needs.refresh.result == 'success' && needs.refresh.outputs.publish == 'yes'
+        with:
+          name: catalog-refresh
+          path: ${{ runner.temp }}/catalog-refresh
+      - name: Validate and publish changes
         run: |
           python3 -m venv "$RUNNER_TEMP/catalog-venv"
           "$RUNNER_TEMP/catalog-venv/bin/pip" -q install Pillow==12.0.0
-          "$RUNNER_TEMP/catalog-venv/bin/python" scripts/apply_reviews.py
+          if [ -d "$RUNNER_TEMP/catalog-refresh" ]; then
+            "$RUNNER_TEMP/catalog-venv/bin/python" scripts/refresh.py --apply
+          fi
+          if [ -d "$RUNNER_TEMP/catalog-review" ]; then
+            "$RUNNER_TEMP/catalog-venv/bin/python" scripts/apply_reviews.py
+          fi
           python3 scripts/build.py
           git add -- apps.json reviewed.json site/assets/projects/
           if git diff --cached --quiet; then exit 0; fi
