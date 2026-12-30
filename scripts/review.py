@@ -76,6 +76,7 @@ def capture(pw, host, *, listed_url=None):
             page.wait_for_timeout(2500)
             if host=="noise.huny.dev":
                 # The initial canvas is blank. Render the local waveform without playing it.
+                page.get_by_role("checkbox",name="파형 정규화 보기",exact=True).check(timeout=3000)
                 page.get_by_role("button",name="노이즈 생성 & 시각화",exact=True).click(timeout=3000)
                 page.wait_for_function("""() => Array.from(document.querySelectorAll("button"))
                     .some(b=>b.textContent.trim()==="재생" && !b.disabled)""",timeout=3000)
