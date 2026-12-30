@@ -16,6 +16,21 @@
       "origin": "35% 35%"
     },
     {
+      "url": "https://slide.huny.dev/",
+      "title": "HunyDev — HunyDev Reel",
+      "description": "HunyDev는 AI 음성합성 기술을 활용한 웹 기반 프로젝트 개발 플랫폼입니다.",
+      "category": "AI 음성합성 개발자",
+      "thumbnail": "/assets/projects/slide.huny.dev.webp",
+      "en": {
+        "title": "HunyDev — HunyDev Reel",
+        "description": "HunyDev is a web-based platform for developing AI text-to-speech applications using advanced speech synthesis technology.",
+        "category": "AI Text-to-Speech Developer"
+      },
+      "tint": "#c6d4cc",
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    {
       "url": "https://anime.huny.dev/",
       "title": "HUNY",
       "category": "인물 캐릭터 애니메이션",

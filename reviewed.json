@@ -103,7 +103,7 @@
   "retryAfter": {},
   "inventory": {
     "date": "2026-12-30",
-    "source": "fallback",
-    "hostCount": 58
+    "source": "cloudflare",
+    "hostCount": 106
   }
 }
