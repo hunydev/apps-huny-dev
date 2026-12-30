@@ -102,8 +102,8 @@
   ],
   "retryAfter": {},
   "inventory": {
-    "date": "2026-12-06",
-    "source": "public",
-    "hostCount": 66
+    "date": "2026-12-30",
+    "source": "fallback",
+    "hostCount": 58
   }
 }
