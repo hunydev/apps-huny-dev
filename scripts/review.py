@@ -74,6 +74,12 @@ def capture(pw, host, *, listed_url=None):
         page.wait_for_function("document.body && document.body.innerText.trim().length > 20",timeout=8000)
         if listed_url:
             page.wait_for_timeout(2500)
+            if host=="noise.huny.dev":
+                # The initial canvas is blank. Render the local waveform without playing it.
+                page.get_by_role("button",name="노이즈 생성 & 시각화",exact=True).click(timeout=3000)
+                page.wait_for_function("""() => Array.from(document.querySelectorAll("button"))
+                    .some(b=>b.textContent.trim()==="재생" && !b.disabled)""",timeout=3000)
+                page.wait_for_timeout(350)
             if host=="orbit.huny.dev":
                 essential=page.get_by_role("button",name="필수만",exact=True)
                 if essential.is_visible():
@@ -89,8 +95,6 @@ def capture(pw, host, *, listed_url=None):
                 return None
             if failures:
                 print("Keeping previous capture, failed resources:", ", ".join(sorted(failures)))
-                return None
-            if host=="noise.huny.dev" and page.get_by_text("No data",exact=True).count():
                 return None
             if page.evaluate("""() => !!document.querySelector('input[type=password], iframe[src*="challenges.cloudflare"]')
               || document.fonts.status !== 'loaded'
