@@ -55,7 +55,7 @@ class TestCatalog(unittest.TestCase):
             self.new.save(inbox/(self.host+".webp"))
             manifest = inbox/"manifest.json"
             manifest.write_text(json.dumps({self.host:dict(url=self.app["url"],before=before)}))
-            with patch.object(refresh,"projects",return_value=[(self.host,self.app,dest)]):
+            with patch.object(refresh,"projects",return_value=[(self.host,self.app,dest)]), patch("builtins.print"):
                 refresh.apply()
                 self.assertEqual(dest.read_bytes(),(inbox/(self.host+".webp")).read_bytes())
                 dest.write_bytes(b"manual update")

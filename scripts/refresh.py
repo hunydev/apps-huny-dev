@@ -56,7 +56,8 @@ def usable(app, evidence, image):
     page = (title+" "+text).casefold()
     name = urlsplit(app["url"]).hostname.split(".")[0]
     labels = [app["title"], app["en"]["title"], name]
-    return any(len(label)>=3 and label.casefold() in page for label in labels)
+    return any(len(label)>=3 and label.casefold() in page for label in labels) or (
+        len(name)==2 and re.search(r"\b"+re.escape(name)+r"\b",title,re.I) is not None)
 
 
 def inspect(pw, app, old, capture):

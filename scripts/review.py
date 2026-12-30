@@ -34,7 +34,7 @@ Return exactly the schema. Leave text fields empty for a rejection."""
 def capture(pw, host, *, listed_url=None):
     allowed = {}
     for name in [host, "cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com",
-                 "cdnjs.cloudflare.com", "unpkg.com"]:
+                 "cdnjs.cloudflare.com", "unpkg.com", "cdn.tailwindcss.com"]:
         try:
             addresses = [item[4][0] for item in socket.getaddrinfo(name, 443, type=socket.SOCK_STREAM)]
         except socket.gaierror:
@@ -51,6 +51,14 @@ def capture(pw, host, *, listed_url=None):
         context = browser.new_context(viewport={"width":1440,"height":900}, locale="ko-KR",timezone_id="Asia/Seoul",
                                       accept_downloads=False,service_workers="block", reduced_motion="reduce")
         page = context.new_page()
+        failures = set()
+        def check_asset(req):
+            if (req.resource_type in {"stylesheet", "script", "font"}
+                    and urlsplit(req.url).hostname != "static.cloudflareinsights.com"):
+                failures.add(req.resource_type)
+        page.on("requestfailed", check_asset)
+        page.on("response", lambda res: check_asset(res.request) if res.status >= 400 else None)
+        page.on("pageerror", lambda exc: failures.add("script"))
         def guard(route):
             request = route.request
             u = urlsplit(request.url)
@@ -79,6 +87,11 @@ def capture(pw, host, *, listed_url=None):
         if listed_url:
             if urlsplit(page.url).path != urlsplit(listed_url).path:
                 return None
+            if failures:
+                print("Keeping previous capture, failed resources:", ", ".join(sorted(failures)))
+                return None
+            if host=="noise.huny.dev" and page.get_by_text("No data",exact=True).count():
+                return None
             if page.evaluate("""() => !!document.querySelector('input[type=password], iframe[src*="challenges.cloudflare"]')
               || document.fonts.status !== 'loaded'
               || Array.from(document.images).some(i=>{
@@ -88,6 +101,8 @@ def capture(pw, host, *, listed_url=None):
                 return None
         evidence = {"host":host,"title":page.title()[:160],"text":page.locator("body").inner_text()[:2200]}
         shot = page.screenshot(timeout=12000, animations="disabled",caret="hide")
+        if failures:
+            return None
         return evidence, Image.open(io.BytesIO(shot)).convert("RGB")
     except BrowserError:
         return None
