@@ -5,6 +5,8 @@ const {apps}=require('../apps.json');
 
 // Test the task, not just the product name. Both editions accept both languages.
 const tasks={
+  anime:['캐릭터가 걷고 뛰는 모습 보기','캐릭터 의상 바꾸기','watch a character walk and run'],
+  '3d':['후니버드 3D 포즈 만들기','마스코트 관절 조절','pose a 3D mascot with props'],
   design:['웹 디자인 스타일을 비교하고 싶어','코딩 에이전트용 DESIGN.md','compare visual styles for a landing page'],
   tips:['구글 AI 활용 팁','제미나이 프롬프트 예시','Gemini prompt examples'],
   api:['음성 합성 API를 연동하고 싶어','connect a speech API via MCP','TTS API'],

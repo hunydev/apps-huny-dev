@@ -16,6 +16,36 @@
       "origin": "35% 35%"
     },
     {
+      "url": "https://anime.huny.dev/",
+      "title": "HUNY",
+      "category": "인물 캐릭터 애니메이션",
+      "description": "재킷이나 터틀넥을 입은 캐릭터가 인사하고 걷고 뛰는 모습을 볼 수 있습니다. 전신과 얼굴 화면을 오가며 동작과 표정을 살펴보세요.",
+      "thumbnail": "/assets/projects/anime.huny.dev.webp",
+      "en": {
+        "title": "HUNY",
+        "category": "Character animation",
+        "description": "Watch HUNY wave, walk, or run in a jacket or turtleneck. Switch between a full-body view and a close-up to see the movement and facial expressions."
+      },
+      "tint": "#d4bc9d",
+      "zoom": 1.0,
+      "origin": "50% 50%"
+    },
+    {
+      "url": "https://3d.huny.dev/",
+      "title": "Huny Bird 3D",
+      "category": "후니버드 포즈 스튜디오",
+      "description": "후니버드의 포즈와 표정을 고르고 노트북이나 헤드폰 같은 소품을 더합니다. 관절과 카메라 각도를 조절한 뒤 원하는 모습을 PNG로 저장할 수 있습니다.",
+      "thumbnail": "/assets/projects/3d.huny.dev.webp",
+      "en": {
+        "title": "Huny Bird 3D",
+        "category": "3D mascot pose studio",
+        "description": "Choose a pose and expression for Huny Bird, then add props like a laptop or headphones. Adjust the joints and camera angle and save the result as a PNG."
+      },
+      "tint": "#ff8450",
+      "zoom": 1.0,
+      "origin": "50% 50%"
+    },
+    {
       "url": "https://design.huny.dev/",
       "title": "디자인 컨셉 카탈로그",
       "category": "AI 코딩용 디자인 가이드",

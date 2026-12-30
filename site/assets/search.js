@@ -4,6 +4,8 @@
 // Use hosts, not positions: the daily catalog can insert or reorder entries.
 const AppSearch = (() => {
   const tasks = {
+    'anime': '애니메이션 애니메 인물 캐릭터 동작 걷기 걷는 달리기 달리는 뛰기 인사 재킷 자켓 터틀넥 의상 옷갈아입기 전신 얼굴 클로즈업 anime animated character walk walking run running wave outfit jacket turtleneck',
+    '3d': '후니버드 후니새 마스코트 포즈 관절 자세 표정 소품 카메라 각도 키프레임 모션 프리셋 3D 입체 사이보그 png mascot bird pose posing joints props keyframe motion studio',
     'design': '디자인컨셉 디자인콘셉트 스타일 카탈로그 레퍼런스 웹디자인 랜딩페이지 대시보드 타이포그래피 서체 컬러팔레트 디자인토큰 색상규칙 디자인가이드 코딩에이전트 design.md styles visual inspiration typography palette preview catalog',
     'tips': '구글 구글AI 제미나이 지메일 워크스페이스 활용팁 활용법 사용법 꿀팁 프롬프트 예시 예제 모음 70선 따라하기 gemini google workspace gmail tips tricks prompts examples',
     'api': '서버리스 음성합성API 연동 호출 엔드포인트 개발자 에이전트 인증 API키 api rest mcp serverless openapi oauth playground gateway endpoint integration huny-speech-1',
@@ -76,6 +78,8 @@ const AppSearch = (() => {
   const stem = t => t.replace(/(으로부터|에서|으로|이나|하고|부터|이나|하면|하는|하려고|하고싶어|하기|하고싶다|하고싶어요|까지|처럼|해서|해줘|했어|이야|이랑|하려면|거나|하는데|을|를|에|가|이|와|과|은|는|로|도|의|좀|해|한)$/,'').replace(/([a-z]{3,})s$/,'$1');
   const hostKey = host => host.replace(/\.huny\.dev$/, '');
   const phrases = {
+    anime: ['캐릭터 애니메이션','캐릭터가 걷','캐릭터 걷기','걷는 캐릭터','캐릭터 의상','character animation','character walk','walking character'],
+    '3d': ['3d 마스코트','마스코트 포즈','후니버드 포즈','후니버드 3d','관절 조절','3d mascot','mascot pose','huny bird 3d','pose a bird'],
     design: ['design.md','디자인 스타일','디자인 컨셉','디자인 콘셉트','디자인 레퍼런스','design styles','visual styles','design inspiration'],
     tips: ['AI 활용 팁','구글 AI','프롬프트 예시','프롬프트 모음','google ai','prompt examples','gemini prompts'],
     ffmpeg: ['영상 편집','영상 변환','오디오 변환','영상 용량','용량을 줄','용량 줄','소리만 추출','소리만 빼','동영상 자르','영상을 잘라','움짤 만들','gif 만들','compress video','reduce video size','extract audio','video to gif','convert audio'],
