@@ -16,6 +16,36 @@
       "origin": "35% 35%"
     },
     {
+      "url": "https://design.huny.dev/",
+      "title": "디자인 컨셉 카탈로그",
+      "category": "AI 코딩용 디자인 가이드",
+      "description": "30가지 디자인 스타일을 랜딩 페이지와 대시보드 미리보기로 비교합니다. 마음에 드는 스타일의 색상과 서체, 형태 규칙을 DESIGN.md로 복사해 코딩 에이전트에 전달할 수 있습니다.",
+      "thumbnail": "/assets/projects/design.huny.dev.webp",
+      "en": {
+        "title": "Design Style Catalog",
+        "category": "Design guides for coding agents",
+        "description": "Compare 30 visual styles in landing page and dashboard previews. Copy a DESIGN.md file with color, typography, and shape rules for your coding agent."
+      },
+      "tint": "#ff986b",
+      "zoom": 1.04,
+      "origin": "50% 38%"
+    },
+    {
+      "url": "https://tips.huny.dev/",
+      "title": "구글 AI 활용 팁 70선",
+      "category": "실전 프롬프트와 예제",
+      "description": "구글이 소개한 AI 활용법 70가지를 제품과 난이도별로 찾아봅니다. 업무 메모로 이력서를 쓰거나 회의 후속 메일을 작성하는 과정을 예제로 확인하고 한영 프롬프트를 복사할 수 있습니다.",
+      "thumbnail": "/assets/projects/tips.huny.dev.webp",
+      "en": {
+        "title": "70 Google AI Tips",
+        "category": "Prompts and worked examples",
+        "description": "Browse 70 AI tips from Google by product and difficulty. Follow examples such as turning work notes into a résumé or drafting a follow-up email, then copy the prompt in Korean or English."
+      },
+      "tint": "#ffac8b",
+      "zoom": 1.02,
+      "origin": "50% 35%"
+    },
+    {
       "url": "https://api.huny.dev/",
       "title": "HunyDev API",
       "category": "음성 합성 API·MCP",

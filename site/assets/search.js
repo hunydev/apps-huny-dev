@@ -4,6 +4,8 @@
 // Use hosts, not positions: the daily catalog can insert or reorder entries.
 const AppSearch = (() => {
   const tasks = {
+    'design': '디자인컨셉 디자인콘셉트 스타일 카탈로그 레퍼런스 웹디자인 랜딩페이지 대시보드 타이포그래피 서체 컬러팔레트 디자인토큰 색상규칙 디자인가이드 코딩에이전트 design.md styles visual inspiration typography palette preview catalog',
+    'tips': '구글 구글AI 제미나이 지메일 워크스페이스 활용팁 활용법 사용법 꿀팁 프롬프트 예시 예제 모음 70선 따라하기 gemini google workspace gmail tips tricks prompts examples',
     'api': '서버리스 음성합성API 연동 호출 엔드포인트 개발자 에이전트 인증 API키 api rest mcp serverless openapi oauth playground gateway endpoint integration huny-speech-1',
     'stt': '음성인식 녹취 녹음 받아쓰기 받아적 전사 녹취록 마이크 말한내용 말한걸 말하면 말하는걸 말한거 말소리 글로 글자 텍스트변환 음성을텍스트 자막생성 자동자막 타임스탬프 stt speech to text transcribe transcription dictation microphone recording timestamps subtitles captions srt vtt',
     'ocr': '문자인식 글자인식 글자추출 텍스트추출 글씨 스캔 스크린샷 캡처 캡쳐 사진속 이미지속 문서인식 ocr screenshot screenshots scan scanned recognize extract recognition',
@@ -74,6 +76,8 @@ const AppSearch = (() => {
   const stem = t => t.replace(/(으로부터|에서|으로|이나|하고|부터|이나|하면|하는|하려고|하고싶어|하기|하고싶다|하고싶어요|까지|처럼|해서|해줘|했어|이야|이랑|하려면|거나|하는데|을|를|에|가|이|와|과|은|는|로|도|의|좀|해|한)$/,'').replace(/([a-z]{3,})s$/,'$1');
   const hostKey = host => host.replace(/\.huny\.dev$/, '');
   const phrases = {
+    design: ['design.md','디자인 스타일','디자인 컨셉','디자인 콘셉트','디자인 레퍼런스','design styles','visual styles','design inspiration'],
+    tips: ['AI 활용 팁','구글 AI','프롬프트 예시','프롬프트 모음','google ai','prompt examples','gemini prompts'],
     ffmpeg: ['영상 편집','영상 변환','오디오 변환','영상 용량','용량을 줄','용량 줄','소리만 추출','소리만 빼','동영상 자르','영상을 잘라','움짤 만들','gif 만들','compress video','reduce video size','extract audio','video to gif','convert audio'],
     human: ['3d 얼굴','얼굴 사진','내 얼굴','표정 따라','표정을 따라','전신 모델','손 포즈','디지털 휴먼','3d face','digital human','facial expressions','face tracking'],
     orbit: ['고객 관리','고객 문의','프로젝트 관리','견적 승인','입금 확인','웹 에이전시','client management','client projects','web agency','track payments'],

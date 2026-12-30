@@ -34,6 +34,13 @@ const finder=AppSearch.mount(works,{
   }
 });
 
+function setCapture(img,work) {
+  // Pages keeps its local copy as a fallback to the scheduled catalog captures.
+  if(location.hostname==='hunydev.github.io'){
+    img.onerror=()=>{img.onerror=null;img.src=work.image;};
+    img.src='https://apps.huny.dev/assets/projects/'+work.host+'.webp';
+  }else img.src=work.image;
+}
 function newFrame(id) {
   const work=works[id],frame=frameTemplate.content.firstElementChild.cloneNode(true);
   const plate=frame.querySelector('.plate');
@@ -45,7 +52,7 @@ function newFrame(id) {
   plate.classList.toggle('long-title',work.title.length>15);
   frame.querySelector('.title').textContent=work.title;
   frame.querySelector('.category').textContent=work.category;
-  frame.querySelector('img').src=work.image;
+  setCapture(frame.querySelector('img'),work);
   frame.querySelector('.print span').textContent=work.host;
   return frame;
 }
@@ -167,7 +174,7 @@ function showWork(index){
   detailView.domain.textContent=work.host;
   detailView.description.textContent=work.description;
   detailView.image.alt=work.title+' '+copy.screenshot;
-  detailView.image.src=work.image;
+  setCapture(detailView.image,work);
   const count=results?results.length:works.length;
   const position=results?results.indexOf(index):index;
   detailView.number.textContent=String(position+1).padStart(2,'0');
