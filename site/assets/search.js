@@ -4,6 +4,8 @@
 // Use hosts, not positions: the daily catalog can insert or reorder entries.
 const AppSearch = (() => {
   const tasks = {
+    'goods': '후니버드 마스코트 굿즈 굿즈샵 굿즈숍 기념품 티셔츠 후디 후드티 머그컵 머그잔 가상쇼핑 커스텀 문구 장바구니 merch merchandise goods shop store shirt hoodie mug customize custom',
+    'learn': '음성합성 수업 강의 강좌 학습 원리 실습 체험 튜토리얼 발음 모음 혀 억양 말하는기계 tts lesson course tutorial interactive vowels intonation learn synthesis',
     'anime': '애니메이션 애니메 인물 캐릭터 동작 걷기 걷는 달리기 달리는 뛰기 인사 재킷 자켓 터틀넥 의상 옷갈아입기 전신 얼굴 클로즈업 anime animated character walk walking run running wave outfit jacket turtleneck',
     '3d': '후니버드 후니새 마스코트 포즈 관절 자세 표정 소품 카메라 각도 키프레임 모션 프리셋 3D 입체 사이보그 png mascot bird pose posing joints props keyframe motion studio',
     'design': '디자인컨셉 디자인콘셉트 스타일 카탈로그 레퍼런스 웹디자인 랜딩페이지 대시보드 타이포그래피 서체 컬러팔레트 디자인토큰 색상규칙 디자인가이드 코딩에이전트 design.md styles visual inspiration typography palette preview catalog',
@@ -78,6 +80,8 @@ const AppSearch = (() => {
   const stem = t => t.replace(/(으로부터|에서|으로|이나|하고|부터|이나|하면|하는|하려고|하고싶어|하기|하고싶다|하고싶어요|까지|처럼|해서|해줘|했어|이야|이랑|하려면|거나|하는데|을|를|에|가|이|와|과|은|는|로|도|의|좀|해|한)$/,'').replace(/([a-z]{3,})s$/,'$1');
   const hostKey = host => host.replace(/\.huny\.dev$/, '');
   const phrases = {
+    goods: ['후니 굿즈','마스코트 굿즈','티셔츠 만들기','가상 굿즈','커스텀 굿즈','mascot merch','custom shirt','virtual shop'],
+    learn: ['음성 합성 원리','음성 합성 수업','tts 원리','tts란','tts 수업','모음 만들기','how text to speech works','learn speech synthesis','tts lesson','how tts works'],
     anime: ['캐릭터 애니메이션','캐릭터가 걷','캐릭터 걷기','걷는 캐릭터','캐릭터 의상','character animation','character walk','walking character'],
     '3d': ['3d 마스코트','마스코트 포즈','후니버드 포즈','후니버드 3d','관절 조절','3d mascot','mascot pose','huny bird 3d','pose a bird'],
     design: ['design.md','디자인 스타일','디자인 컨셉','디자인 콘셉트','디자인 레퍼런스','design styles','visual styles','design inspiration'],
@@ -160,6 +164,7 @@ const AppSearch = (() => {
         else if(full.length>=2 && (doc.title.includes(full)||compact(doc.key).startsWith(full))) score=6;
         else if(doc.title.length>=4 && parts.length>1 && !/^[a-z]+$/.test(doc.title) && full.includes(doc.title)) score=7;
         if(doc.phrases.some(p=>full.includes(p))) score+=8;
+        if(doc.key==='learn' && /(tts|음성합성|texttospeech|speechsynthesis).{0,8}(원리|배우|수업|강의|works|lesson|tutorial)/.test(full)) score+=14;
         if(doc.key==='note' && /(회의|미팅|강의|수업).{0,20}(정리|요약)/.test(full)) score+=10;
         // Direction matters: transcribing sound is the inverse of reading aloud.
         if(doc.key==='stt' && /(음성|말한|소리|녹음|오디오|대화|말을).{0,12}(글로|글자|문자|텍스트|받아)|(audio|speech|voice)(in)?totext/.test(full)) score+=10;

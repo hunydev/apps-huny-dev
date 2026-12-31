@@ -31,6 +31,36 @@
       "origin": "50% 50%"
     },
     {
+      "url": "https://goods.huny.dev/",
+      "title": "Huny Bird Merch",
+      "category": "후니버드 가상 굿즈샵",
+      "description": "후니버드가 그려진 티셔츠와 머그잔 등 44종의 가상 굿즈를 둘러봅니다. 커스텀 스튜디오에서 후니의 포즈와 제품 색상, 문구를 조합해 나만의 굿즈를 만들어 보세요.",
+      "thumbnail": "/assets/projects/goods.huny.dev.webp",
+      "en": {
+        "title": "Huny Bird Merch",
+        "category": "Virtual mascot shop",
+        "description": "Browse 44 virtual Huny Bird items, including T-shirts and mugs. Pick a pose, choose a product color, and add a caption to preview your own merchandise."
+      },
+      "tint": "#ff8354",
+      "zoom": 1.0,
+      "origin": "50% 50%"
+    },
+    {
+      "url": "https://learn.huny.dev/",
+      "title": "Huny Learn",
+      "category": "체험형 음성 합성 수업",
+      "description": "컴퓨터가 글을 목소리로 바꾸는 과정을 애니메이션으로 배웁니다. 영상이 멈추는 14곳에서 혀를 움직여 모음을 만들고 문장의 억양을 직접 바꿔 볼 수 있습니다.",
+      "thumbnail": "/assets/projects/learn.huny.dev.webp",
+      "en": {
+        "title": "Huny Learn",
+        "category": "Interactive speech synthesis lesson",
+        "description": "See how a computer turns text into speech. The animation pauses for 14 hands-on activities, from moving a virtual tongue to form vowels to changing the intonation of a sentence."
+      },
+      "tint": "#ff9e98",
+      "zoom": 1.0,
+      "origin": "50% 50%"
+    },
+    {
       "url": "https://anime.huny.dev/",
       "title": "HUNY",
       "category": "인물 캐릭터 애니메이션",
