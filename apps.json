@@ -16,6 +16,36 @@
       "origin": "35% 35%"
     },
     {
+      "url": "https://gear.huny.dev/",
+      "title": "Huny Gear | 기발한 IT 기기와 EDC 큐레이션",
+      "description": "재미있는 IT 기기, 손안의 EDC, 독특한 개발 장비를 모아보세요.",
+      "category": "기기 컬렉션",
+      "thumbnail": "/assets/projects/gear.huny.dev.webp",
+      "en": {
+        "title": "Huny Gear | 기발한 IT 기기와 EDC 큐레이션",
+        "description": "Discover unique IT gadgets, EDC, and development tools. Collect interesting tech items and create your own tech collection.",
+        "category": "Gadget Collection"
+      },
+      "tint": "#c6d4cc",
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    {
+      "url": "https://motion.huny.dev/",
+      "title": "후니데브 모션",
+      "description": "후니데브 모션은 움직이는 앱 모음으로, 다양한 기능을 제공하는 웹 앱입니다.",
+      "category": "모션",
+      "thumbnail": "/assets/projects/motion.huny.dev.webp",
+      "en": {
+        "title": "후니데브 모션",
+        "description": "A web app that offers a collection of moving applications, providing various features.",
+        "category": "Motion"
+      },
+      "tint": "#c6d4cc",
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    {
       "url": "https://slide.huny.dev/",
       "title": "HunyDev — HunyDev Reel",
       "description": "HunyDev는 AI 음성합성 기술을 활용한 웹 기반 프로젝트 개발 플랫폼입니다.",
