@@ -16,6 +16,21 @@
       "origin": "35% 35%"
     },
     {
+      "url": "https://apa.huny.dev/",
+      "title": "재현노트 · 어떤 자세에서 아픈지 진료 전에 정리하기",
+      "description": "재현노트는 진료 전에 증상을 정리하는 도구입니다. 사용자는 해부도를 조립하고, 아픈 부위를 선택하여 증상을 정리합니다.",
+      "category": "해부도 분석 도구",
+      "thumbnail": "/assets/projects/apa.huny.dev.webp",
+      "en": {
+        "title": "재현노트 · 어떤 자세에서 아픈지 진료 전에 정리하기",
+        "description": "A tool for organizing symptoms before a medical consultation. Users select an anatomical area from a diagram to analyze and categorize their pain.",
+        "category": "Anatomical Analysis Tool"
+      },
+      "tint": "#c6d4cc",
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    {
       "url": "https://gear.huny.dev/",
       "title": "Huny Gear",
       "category": "IT 기기와 휴대용품 컬렉션",

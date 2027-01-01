@@ -104,8 +104,8 @@
     "4ef2970a6a5c29a50d29bf5056d28d8b14ae0a9eb29297960f02332475e4da63": "2027-01-02"
   },
   "inventory": {
-    "date": "2026-12-30",
+    "date": "2027-01-01",
     "source": "cloudflare",
-    "hostCount": 106
+    "hostCount": 113
   }
 }
