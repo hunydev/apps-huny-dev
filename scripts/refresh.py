@@ -48,7 +48,9 @@ def difference(a, b):
 def usable(app, evidence, image):
     title = evidence["title"].strip()
     text = evidence["text"].strip()
-    if (not title or len(text) < 45 or GATE.search(title) or GATE.search(text[:180])
+    clock = (app["url"] == "https://clock.huny.dev/" and title.endswith(app["title"])
+             and re.fullmatch(r"현재 시각 (?:[01]?\d|2[0-3])시 [0-5]?\d분",text))
+    if (not title or (len(text) < 45 and not clock) or GATE.search(title) or GATE.search(text[:180])
             or re.match(r"^(로그인|sign in|log in|login|loading|로딩 중)(\s*[-|·…]|$)",title,re.I)
             or max(ImageStat.Stat(image.resize((144,90))).stddev) < 12):
         return False

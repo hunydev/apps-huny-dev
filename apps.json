@@ -17,18 +17,18 @@
     },
     {
       "url": "https://gear.huny.dev/",
-      "title": "Huny Gear | 기발한 IT 기기와 EDC 큐레이션",
-      "description": "재미있는 IT 기기, 손안의 EDC, 독특한 개발 장비를 모아보세요.",
-      "category": "기기 컬렉션",
+      "title": "Huny Gear",
+      "category": "IT 기기와 휴대용품 컬렉션",
+      "description": "눈여겨본 IT 기기와 매일 들고 다니는 소품, 개발 장비를 한곳에 모읍니다. 로그인하면 제품을 분류별로 찾고 관심 여부와 구매 기록, 개인 메모를 비공개로 관리할 수 있습니다.",
       "thumbnail": "/assets/projects/gear.huny.dev.webp",
       "en": {
-        "title": "Huny Gear | 기발한 IT 기기와 EDC 큐레이션",
-        "description": "Discover unique IT gadgets, EDC, and development tools. Collect interesting tech items and create your own tech collection.",
-        "category": "Gadget Collection"
+        "title": "Huny Gear",
+        "category": "Tech and everyday carry",
+        "description": "Collect gadgets, everyday carry items, and developer gear. Sign in to browse by category, mark items of interest, track purchases, and keep private notes."
       },
-      "tint": "#c6d4cc",
-      "zoom": 1,
-      "origin": "50% 50%"
+      "tint": "#7ab59a",
+      "zoom": 1.03,
+      "origin": "50% 35%"
     },
     {
       "url": "https://motion.huny.dev/",
@@ -78,13 +78,13 @@
     {
       "url": "https://learn.huny.dev/",
       "title": "Huny Learn",
-      "category": "체험형 음성 합성 수업",
-      "description": "컴퓨터가 글을 목소리로 바꾸는 과정을 애니메이션으로 배웁니다. 영상이 멈추는 14곳에서 혀를 움직여 모음을 만들고 문장의 억양을 직접 바꿔 볼 수 있습니다.",
+      "category": "체험형 AI 수업",
+      "description": "컴퓨터가 말하고 듣고 글자를 읽고 질문에 답하는 원리를 애니메이션과 실습으로 배웁니다. 음성 합성(TTS), 음성 인식(STT), 문자 인식(OCR), 대규모 언어 모델(LLM) 중에서 궁금한 주제를 골라 보세요.",
       "thumbnail": "/assets/projects/learn.huny.dev.webp",
       "en": {
         "title": "Huny Learn",
-        "category": "Interactive speech synthesis lesson",
-        "description": "See how a computer turns text into speech. The animation pauses for 14 hands-on activities, from moving a virtual tongue to form vowels to changing the intonation of a sentence."
+        "category": "Interactive AI lessons",
+        "description": "Explore how computers speak, listen, read, and answer questions. Choose an animated lesson with hands-on activities on speech synthesis (TTS), speech recognition (STT), optical character recognition (OCR), or large language models (LLMs)."
       },
       "tint": "#ff9e98",
       "zoom": 1.0,
@@ -842,18 +842,18 @@
     },
     {
       "url": "https://clock.huny.dev/",
-      "title": "Precision Chrono",
-      "category": "웹 시계",
-      "description": "아날로그 바늘 아래에 밀리초까지 표시합니다. 흐르는 시간을 두 가지 눈금으로 읽는 웹 시계입니다.",
+      "title": "골드버그 시계",
+      "category": "구슬로 움직이는 웹 시계",
+      "description": "구슬이 레일을 따라 한 바퀴 돌 때마다 시계의 분 숫자가 바뀝니다. 전체 화면으로 펼쳐 놓고 소리를 켜면 장치가 작동하는 모습을 보고 들을 수 있습니다.",
       "thumbnail": "/assets/projects/clock.huny.dev.webp",
       "en": {
-        "title": "Precision Chrono",
-        "category": "Clock",
-        "description": "An analog face and a millisecond readout show the same moment on two different scales."
+        "title": "Rube Goldberg Clock",
+        "category": "Marble clock",
+        "description": "A marble travels around a track once a minute and advances the clock as it completes each lap. Switch to full screen and turn on sound to watch and hear the mechanism at work."
       },
-      "tint": "#c1d0e6",
-      "zoom": 1.72,
-      "origin": "50% 48%"
+      "tint": "#62c5b4",
+      "zoom": 1.0,
+      "origin": "50% 50%"
     },
     {
       "url": "https://unicode.huny.dev/",

@@ -5,7 +5,8 @@
 const AppSearch = (() => {
   const tasks = {
     'goods': '후니버드 마스코트 굿즈 굿즈샵 굿즈숍 기념품 티셔츠 후디 후드티 머그컵 머그잔 가상쇼핑 커스텀 문구 장바구니 merch merchandise goods shop store shirt hoodie mug customize custom',
-    'learn': '음성합성 수업 강의 강좌 학습 원리 실습 체험 튜토리얼 발음 모음 혀 억양 말하는기계 tts lesson course tutorial interactive vowels intonation learn synthesis',
+    'gear': '기어 장비 기기 기기수집 기기목록 수집 컬렉션 콜렉션 큐레이션 휴대용품 소지품 가젯 가전기기 전자기기 개발장비 데스크셋업 관심목록 구매기록 구매여부 테크 edc gadget gadgets everyday carry equipment collection wishlist hardware purchases',
+    'learn': '음성합성 음성인식 문자인식 언어모델 대규모언어모델 수업 강의 강좌 학습 원리 실습 체험 튜토리얼 발음 모음 혀 억양 말하는기계 듣는기계 읽는기계 대답하는기계 tts stt ocr llm lesson lessons course tutorial interactive vowels intonation learn synthesis recognition',
     'anime': '애니메이션 애니메 인물 캐릭터 동작 걷기 걷는 달리기 달리는 뛰기 인사 재킷 자켓 터틀넥 의상 옷갈아입기 전신 얼굴 클로즈업 anime animated character walk walking run running wave outfit jacket turtleneck',
     '3d': '후니버드 후니새 마스코트 포즈 관절 자세 표정 소품 카메라 각도 키프레임 모션 프리셋 3D 입체 사이보그 png mascot bird pose posing joints props keyframe motion studio',
     'design': '디자인컨셉 디자인콘셉트 스타일 카탈로그 레퍼런스 웹디자인 랜딩페이지 대시보드 타이포그래피 서체 컬러팔레트 디자인토큰 색상규칙 디자인가이드 코딩에이전트 design.md styles visual inspiration typography palette preview catalog',
@@ -57,7 +58,7 @@ const AppSearch = (() => {
     'youself.app': '지식관리 링크모음 링크저장 북마크 스크랩 즐겨찾기 자료수집 보관 메모 태그 저장 정리 나중에읽 읽을거리 세컨드브레인 bookmark save links organize notes knowledge base read later',
     'insights': '사이트속도 로딩 느려 느린 느리 빨라 빠른지 성능 최적화 점수 페이지속도 속도측정 웹성능 페이지스피드 사이트진단 라이트하우스 lighthouse pagespeed performance speed loading slow website vitals lcp',
     'pcm': '로우 피씨엠 헤더없는 무헤더 원시데이터 음원 소리 재생 듣기 비트깊이 채널 파형 오디오 raw pcm headerless binary samples play audio playback',
-    'clock': '시계 시간 현재시각 몇시 밀리초 초단위 아날로그 정확한시간 실시간시계 time clock millisecond analog precise',
+    'clock': '시계 시간 현재시각 몇시 실시간시계 구슬 구슬길 레일 골드버그 루브골드버그 연쇄반응 장치 톱니바퀴 전체화면 time clock marble track machine mechanism rube goldberg',
     'unicode': '유니코드 이모지 이모티콘 문자코드 코드포인트 글자 바이트 한글 인코딩 깨짐 utf8 utf16 utf32 emoji character codepoint encoding bytes',
     'render': '스크린샷 스크린숏 스크린샷찍 캡처 캡쳐 갈무리 사이트화면 웹페이지 웹사이트 주소로 링크미리보기 화면저장 screenshot capture webpage website snapshot url link preview',
     'tts': '음성합성 글읽기 읽어 읽기 문장읽 텍스트읽 대신읽 소리내 말해 텍스트를음성 글을음성 목소리 말하기 발음편집 원고 낭독 내레이션 나레이션 억양 다국어 9개언어 22종 text to speech speak read aloud voice synthesis synthesizer tts pronunciation narration mp3 wav',
@@ -80,6 +81,8 @@ const AppSearch = (() => {
   const stem = t => t.replace(/(으로부터|에서|으로|이나|하고|부터|이나|하면|하는|하려고|하고싶어|하기|하고싶다|하고싶어요|까지|처럼|해서|해줘|했어|이야|이랑|하려면|거나|하는데|을|를|에|가|이|와|과|은|는|로|도|의|좀|해|한)$/,'').replace(/([a-z]{3,})s$/,'$1');
   const hostKey = host => host.replace(/\.huny\.dev$/, '');
   const phrases = {
+    gear: ['IT 기기','개발 장비','기기 모음','기기 수집','전자 기기','구매 기록','everyday carry','gadget collection','developer gear'],
+    clock: ['구슬 시계','골드버그 장치','골드버그 시계','marble clock','rube goldberg'],
     goods: ['후니 굿즈','마스코트 굿즈','티셔츠 만들기','가상 굿즈','커스텀 굿즈','mascot merch','custom shirt','virtual shop'],
     learn: ['음성 합성 원리','음성 합성 수업','tts 원리','tts란','tts 수업','모음 만들기','how text to speech works','learn speech synthesis','tts lesson','how tts works'],
     anime: ['캐릭터 애니메이션','캐릭터가 걷','캐릭터 걷기','걷는 캐릭터','캐릭터 의상','character animation','character walk','walking character'],
@@ -164,7 +167,8 @@ const AppSearch = (() => {
         else if(full.length>=2 && (doc.title.includes(full)||compact(doc.key).startsWith(full))) score=6;
         else if(doc.title.length>=4 && parts.length>1 && !/^[a-z]+$/.test(doc.title) && full.includes(doc.title)) score=7;
         if(doc.phrases.some(p=>full.includes(p))) score+=8;
-        if(doc.key==='learn' && /(tts|음성합성|texttospeech|speechsynthesis).{0,8}(원리|배우|수업|강의|works|lesson|tutorial)/.test(full)) score+=14;
+        if(doc.key==='learn' && (/(tts|stt|ocr|llm|음성합성|음성인식|문자인식|언어모델|texttospeech|speechtotext|speechsynthesis|speechrecognition|languagemodels?).{0,8}(원리|배우|수업|강의|works?|lessons?|tutorial)/.test(full)
+          || /learn(about)?(tts|stt|ocr|llm|speechrecognition|languagemodels?)/.test(full))) score+=14;
         if(doc.key==='note' && /(회의|미팅|강의|수업).{0,20}(정리|요약)/.test(full)) score+=10;
         // Direction matters: transcribing sound is the inverse of reading aloud.
         if(doc.key==='stt' && /(음성|말한|소리|녹음|오디오|대화|말을).{0,12}(글로|글자|문자|텍스트|받아)|(audio|speech|voice)(in)?totext/.test(full)) score+=10;

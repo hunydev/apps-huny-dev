@@ -71,7 +71,17 @@ def capture(pw, host, *, listed_url=None):
         response = page.goto(listed_url or "https://"+host+"/", wait_until="domcontentloaded",timeout=25000)
         if not response or response.status != 200 or "text/html" not in response.headers.get("content-type",""):
             return None
-        page.wait_for_function("document.body && document.body.innerText.trim().length > 20",timeout=8000)
+        # The Goldberg clock renders the entire machine in a canvas. Its only
+        # body text is the accessible time, so wait for both pieces to load.
+        clock = listed_url and host == "clock.huny.dev"
+        if clock:
+            page.wait_for_function("""() => {
+                const c = document.querySelector("canvas#machine");
+                return c && c.clientWidth > 300 && c.clientHeight > 200 &&
+                       document.querySelector("time#now")?.textContent.trim().length > 0;
+            }""",timeout=8000)
+        else:
+            page.wait_for_function("document.body && document.body.innerText.trim().length > 20",timeout=8000)
         if listed_url:
             page.wait_for_timeout(2500)
             if host=="noise.huny.dev":
@@ -105,6 +115,8 @@ def capture(pw, host, *, listed_url=None):
               })"""):
                 return None
         evidence = {"host":host,"title":page.title()[:160],"text":page.locator("body").inner_text()[:2200]}
+        if clock:
+            evidence["text"] = page.locator("time#now").inner_text().strip()
         shot = page.screenshot(timeout=12000, animations="disabled",caret="hide")
         if failures:
             return None

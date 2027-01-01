@@ -26,6 +26,14 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(sorted(sum(batches,[])), sorted(set(h for h,_,_ in entries)))
         self.assertTrue(all(batches))
 
+    def test_clock(self):
+        app = {"url":"https://clock.huny.dev/", "title":"골드버그 시계", "en":{"title":"Rube Goldberg Clock"}}
+        time = {"title":"09:49 골드버그 시계", "text":"현재 시각 9시 49분"}
+        self.assertTrue(refresh.usable(app,time,self.new))
+        self.assertFalse(refresh.usable(app,{**time,"text":"현재 시각 25시 70분"},self.new))
+        self.assertFalse(refresh.usable(app,time,Image.new("RGB",self.new.size)))
+        self.assertFalse(refresh.usable(self.app,time,self.new))
+
     def test_capture(self):
         minor = self.old.copy()
         ImageDraw.Draw(minor).rectangle((8,8,160,60),fill="red")

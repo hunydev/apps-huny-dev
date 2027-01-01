@@ -6,7 +6,8 @@ const {apps}=require('../apps.json');
 // Test the task, not just the product name. Both editions accept both languages.
 const tasks={
   goods:['후니 굿즈 구경하기','마스코트 티셔츠 만들기','custom mascot merchandise'],
-  learn:['음성 합성 원리를 배우고 싶어','TTS 수업','how text to speech works'],
+  gear:['개발 장비 구매 기록','IT 기기 컬렉션','everyday carry gadget collection'],
+  learn:['음성 합성 원리를 배우고 싶어','TTS 수업','음성 인식 원리','OCR 수업','언어 모델 원리','how text to speech works','how speech recognition works','learn about OCR','how LLMs work'],
   anime:['캐릭터가 걷고 뛰는 모습 보기','캐릭터 의상 바꾸기','watch a character walk and run'],
   '3d':['후니버드 3D 포즈 만들기','마스코트 관절 조절','pose a 3D mascot with props'],
   design:['웹 디자인 스타일을 비교하고 싶어','코딩 에이전트용 DESIGN.md','compare visual styles for a landing page'],
@@ -58,7 +59,7 @@ const tasks={
   youself:['링크 모아두고 나중에 보기','bookmark links to read later'],
   insights:['내 사이트가 왜 이렇게 느려','my website loads slowly'],
   pcm:['헤더 없는 음원 재생','play raw samples'],
-  clock:['밀리초까지 보이는 시계','analog clock'],
+  clock:['구슬이 굴러가는 시계','골드버그 장치','marble clock','Rube Goldberg machine'],
   unicode:['이모지 코드 포인트','utf8 character bytes'],
   render:['주소 넣고 웹페이지 캡쳐','take a screenshot of a webpage'],
   tts:['글을 소리 내서 읽어줘','발음 편집 후 MP3 저장','read text aloud','text to speech'],
