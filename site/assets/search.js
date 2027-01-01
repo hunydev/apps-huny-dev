@@ -4,6 +4,7 @@
 // Use hosts, not positions: the daily catalog can insert or reorder entries.
 const AppSearch = (() => {
   const tasks = {
+    'show': '쇼릴 브랜딩 브랜드 소개영상 홍보영상 대표작 하이라이트 로고 막대 showreel reel brand branding intro highlights logo',
     'goods': '후니버드 마스코트 굿즈 굿즈샵 굿즈숍 기념품 티셔츠 후디 후드티 머그컵 머그잔 가상쇼핑 커스텀 문구 장바구니 merch merchandise goods shop store shirt hoodie mug customize custom',
     'gear': '기어 장비 기기 기기수집 기기목록 수집 컬렉션 콜렉션 큐레이션 휴대용품 소지품 가젯 가전기기 전자기기 개발장비 데스크셋업 관심목록 구매기록 구매여부 테크 edc gadget gadgets everyday carry equipment collection wishlist hardware purchases',
     'learn': '음성합성 음성인식 문자인식 언어모델 대규모언어모델 수업 강의 강좌 학습 원리 실습 체험 튜토리얼 발음 모음 혀 억양 말하는기계 듣는기계 읽는기계 대답하는기계 tts stt ocr llm lesson lessons course tutorial interactive vowels intonation learn synthesis recognition',
@@ -81,6 +82,7 @@ const AppSearch = (() => {
   const stem = t => t.replace(/(으로부터|에서|으로|이나|하고|부터|이나|하면|하는|하려고|하고싶어|하기|하고싶다|하고싶어요|까지|처럼|해서|해줘|했어|이야|이랑|하려면|거나|하는데|을|를|에|가|이|와|과|은|는|로|도|의|좀|해|한)$/,'').replace(/([a-z]{3,})s$/,'$1');
   const hostKey = host => host.replace(/\.huny\.dev$/, '');
   const phrases = {
+    show: ['브랜딩 영상','브랜드 영상','소개 영상','후니데브 쇼릴','brand video','brand film','brand showreel'],
     gear: ['IT 기기','개발 장비','기기 모음','기기 수집','전자 기기','구매 기록','everyday carry','gadget collection','developer gear'],
     clock: ['구슬 시계','골드버그 장치','골드버그 시계','marble clock','rube goldberg'],
     goods: ['후니 굿즈','마스코트 굿즈','티셔츠 만들기','가상 굿즈','커스텀 굿즈','mascot merch','custom shirt','virtual shop'],

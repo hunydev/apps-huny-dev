@@ -85,7 +85,8 @@ def run():
     today = datetime.now(timezone(timedelta(hours=9))).weekday()
     selection = os.environ.get("REFRESH_TARGET") or "today"
     batch = [(host, app, path) for host, app, path in projects()
-             if selection in ("all",host) or (selection=="today" and weekday(host)==today)]
+             if app.get("capture") != "manual"
+             and (selection in ("all",host) or (selection=="today" and weekday(host)==today))]
     if not batch and selection not in ("all","today"):
         raise ValueError("Choose today, all, or an existing catalog hostname")
     out = Path(os.environ["RUNNER_TEMP"])/"catalog-refresh"

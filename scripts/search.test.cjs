@@ -5,6 +5,7 @@ const {apps}=require('../apps.json');
 
 // Test the task, not just the product name. Both editions accept both languages.
 const tasks={
+  show:['후니데브 쇼릴 보기','브랜딩 영상','watch the brand showreel'],
   goods:['후니 굿즈 구경하기','마스코트 티셔츠 만들기','custom mascot merchandise'],
   gear:['개발 장비 구매 기록','IT 기기 컬렉션','everyday carry gadget collection'],
   learn:['음성 합성 원리를 배우고 싶어','TTS 수업','음성 인식 원리','OCR 수업','언어 모델 원리','how text to speech works','how speech recognition works','learn about OCR','how LLMs work'],
