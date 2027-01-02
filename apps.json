@@ -16,6 +16,51 @@
       "origin": "35% 35%"
     },
     {
+      "url": "https://diarization.huny.dev/",
+      "title": "화자 분리 분석기 — 화자별 파형과 발언 듣기",
+      "description": "화자 분리 분석기로 오디오를 분석하여 각 화자의 발언만을 재생할 수 있는 음성 분석 도구입니다.",
+      "category": "오디오 분석",
+      "thumbnail": "/assets/projects/diarization.huny.dev.webp",
+      "en": {
+        "title": "화자 분리 분석기 — 화자별 파형과 발언 듣기",
+        "description": "A tool for audio diarization that allows you to analyze audio and listen only to the speech of a specific speaker.",
+        "category": "Audio Diarization"
+      },
+      "tint": "#c6d4cc",
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    {
+      "url": "https://loop.huny.dev/",
+      "title": "Loop Station: 브라우저에서 쓰는 5트랙 루프스테이션 | HunyDev",
+      "description": "브라우저에서 사용 가능한 5트랙 루프스테이션 앱으로, 음악을 녹음하고 조정하는 데 사용됩니다.",
+      "category": "음악 편집",
+      "thumbnail": "/assets/projects/loop.huny.dev.webp",
+      "en": {
+        "title": "Loop Station: 브라우저에서 쓰는 5트랙 루프스테이션 | HunyDev",
+        "description": "A browser-based music editor that allows you to record and adjust five tracks with various effects.",
+        "category": "Music Editing"
+      },
+      "tint": "#c6d4cc",
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    {
+      "url": "https://movie.huny.dev/",
+      "title": "세대 호출 — 한국 공포 단편영화 | 후니데브",
+      "description": "한국 공포 단편 영화 '세대 호출'의 공식 웹사이트입니다. 영화 정보, 영상 보기, 작가 정보, 자료 정보, 공포 장면 예시 등 다양한 기능을 제공합니다.",
+      "category": "영상 제작",
+      "thumbnail": "/assets/projects/movie.huny.dev.webp",
+      "en": {
+        "title": "세대 호출 — 한국 공포 단편영화 | 후니데브",
+        "description": "A web interface for the Korean horror short film 'The Intercom'. It provides features such as viewing the film, viewing the author information, viewing the data, and viewing the horror scene examples.",
+        "category": "Video Production"
+      },
+      "tint": "#c6d4cc",
+      "zoom": 1,
+      "origin": "50% 50%"
+    },
+    {
       "url": "https://apa.huny.dev/",
       "title": "재현노트 · 어떤 자세에서 아픈지 진료 전에 정리하기",
       "description": "재현노트는 진료 전에 증상을 정리하는 도구입니다. 사용자는 해부도를 조립하고, 아픈 부위를 선택하여 증상을 정리합니다.",
